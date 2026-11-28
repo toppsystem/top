@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-th="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0D0D11">
+<title>TOPP Systems Admin</title>
+<link rel="icon" type="image/png" href="topp-icon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0D11;--sf:#141519;--ln:#2a2b33;--tx:#fff;--mu:#a2a4ae;--go:#E7AD09;--ok:#2bb67a;--rd:#e5484d;--bgr:13,13,17;color-scheme:dark}
+html[data-th=light]{--bg:#f6f4ee;--sf:#fff;--ln:#d8d3c6;--tx:#17171c;--mu:#5c5e68;--ok:#14804a;--rd:#c4262b;--bgr:246,244,238;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:99}
+button,a,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}a{text-decoration:none}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.h,h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800}
+h2{font-size:24px;line-height:1.15}h3{font-size:17px}
+.g{color:var(--go)}.m{color:var(--mu)}.sm{font-size:12.5px;color:var(--mu)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--go);color:#0D0D11;font:800 15px Montserrat,sans-serif;border-radius:12px;padding:13px 18px;border:1px solid var(--go)}
+.bt.o{background:none;color:var(--tx);border-color:var(--ln);font-weight:600}
+.bt.r{background:none;color:var(--rd);border-color:var(--rd);font-weight:600}
+.bt.s{padding:8px 13px;font-size:13px;border-radius:10px}.bt.w{width:100%}.bt[disabled]{opacity:.45}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(var(--bgr),.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+header img{width:30px;height:30px;border-radius:7px}header .gr{flex:1}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--ln);display:grid;place-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:var(--go);color:#0D0D11;font:800 13px Montserrat;display:grid;place-items:center}
+main{max-width:780px;margin:0 auto;padding:20px 18px 120px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h2{flex:1}
+.cd{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px;display:block;width:100%;text-align:left}
+.cd.a{border-left:3px solid var(--go)}.cd.rd{border-left:3px solid var(--rd)}
+button.cd:hover{border-color:var(--go)}
+.cd h3{margin-bottom:4px}
+.big{font:800 clamp(34px,10vw,48px)/1.05 Montserrat,sans-serif;margin:4px 0}
+.pgb{height:5px;border-radius:3px;background:var(--ln);margin:10px 0 4px;overflow:hidden}.pgb i{display:block;height:100%;background:var(--go);border-radius:3px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.st b{display:block;font:800 22px Montserrat,sans-serif}.st span{font-size:12px;color:var(--mu)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:92px}
+.tile:hover{border-color:var(--go)}.tile svg{color:var(--go)}.tile b{font:800 14px Montserrat,sans-serif}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--ln);width:100%;text-align:left}
+.row:first-child{border-top:0}.row .in{flex:1;min-width:0}.row .in b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.row .in span{font-size:13px;color:var(--mu)}
+.tg{display:inline-block;border:1px solid var(--ln);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--mu);white-space:nowrap}
+.tg.go{border-color:var(--go);color:var(--go)}.tg.ok{border-color:var(--ok);color:var(--ok)}.tg.rd{border-color:var(--rd);color:var(--rd)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;font-size:13.5px;white-space:nowrap}
+.chip.on{background:var(--go);border-color:var(--go);color:#0D0D11;font-weight:600}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:12px}
+textarea{min-height:78px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--go);border-color:transparent}
+label.f{display:block;font-size:12.5px;color:var(--mu);margin:12px 0 4px}
+.ck{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0;color:var(--tx)}.ck input{width:20px;height:20px;flex:none;accent-color:var(--go)}
+.tl{display:flex;align-items:center;margin:14px 0 6px}.tl i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ln);flex:none}
+.tl i.on{background:var(--go);border-color:var(--go)}.tl u{flex:1;height:2px;background:var(--ln)}.tl u.on{background:var(--go)}
+.tog{width:50px;height:30px;border-radius:15px;background:var(--ln);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}.tog.on{background:var(--ok)}.tog.on::after{left:23px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:14px}.kv dt{color:var(--mu)}.kv dd{margin:0;word-break:break-word}
+.em{text-align:center;color:var(--mu);padding:28px 10px}.em .bt{margin-top:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts>*{flex:1 1 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:rgba(var(--bgr),.95);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px Montserrat,sans-serif;color:var(--mu);position:relative;min-width:0}
+nav button.on{color:var(--go)}nav .bd{position:absolute;top:-4px;left:calc(50% + 6px);background:var(--rd);color:#fff;font:700 10px Inter;border-radius:9px;padding:0 5px;min-width:16px;text-align:center}
+#ov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}#ov.on{display:flex}
+.sh{width:100%;max-width:620px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.sh .hd{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}.sh .hd>div{flex:1;min-width:0}
+.er{color:var(--rd);font-size:13.5px;min-height:20px;margin-top:8px}
+#au{position:fixed;inset:0;z-index:95;background:var(--bg);overflow:auto;display:none;place-items:center;padding:24px}#au.on{display:grid}
+#au>div{width:100%;max-width:380px}#au img{width:54px;height:54px;border-radius:12px}#au h1{font-size:30px;margin:14px 0 6px;line-height:1.1}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:120;background:var(--tx);color:var(--bg);padding:11px 16px;border-radius:12px;display:none;align-items:center;gap:14px;font-size:14px;max-width:92%}#tt.on{display:flex}#tt button{color:var(--go);font-weight:800;filter:brightness(.8)}
+@media(min-width:860px){.sh{border-radius:22px;border-bottom:1px solid var(--ln);margin:auto}#ov{align-items:center}main{padding-top:28px}.tiles{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-hm" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="i-fd" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-cl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-wl" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></symbol>
+<symbol id="i-us" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 6M22 20c0-3-1.5-5-4-5.7"/></symbol>
+<symbol id="i-pr" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></symbol>
+<symbol id="i-sr" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-bl" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+</defs></svg>
+<div id="au"><div id="auc"></div></div>
+<div id="app"></div>
+<div id="ov"></div>
+<div id="tt"><span id="ttx"></span><button id="tu" hidden>Undo</button></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),I=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const N=n=>"NGN "+Math.round(n||0).toLocaleString("en-NG");
+const ini=n=>String(n).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase()||"?";
+const now=()=>Date.now(),uid=()=>Math.random().toString(36).slice(2,10)+now().toString(36).slice(-4);
+const ago=t=>{const m=(now()-t)/6e4|0;return m<1?"just now":m<60?m+" min ago":m<1440?(m/60|0)+" h ago":(m/1440|0)+" d ago"};
+const fd=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const ST=[["received","Received"],["under_review","Under review"],["review_ready","Review ready"],["accepted","Accepted"],["deposit_verified","Deposit verified"],["in_progress","In progress"],["demo_ready","Demo or draft ready"],["paid_in_full","Paid in full"],["delivered","Delivered"]];
+const KINDS=["Final year project","Software or app","Research or data","Academic support","Design or media","Business system","Something else"];
+const FT=["Working system or app","Written report or document","Presentation slides","Coaching or explanation session","Research and data analysis","Design and media","Something else"];
+const TMS=["Within 4 weeks","1 to 2 months","3 months or more","Not fixed yet"];
+const BG=["Under NGN 50,000","NGN 50,000 to 100,000","NGN 100,000 to 200,000","Not sure yet"];
+const KEY="topp_admin_v1";
+const LOGO="topp-icon.png";
+{const l=document.createElement("link");l.rel="icon";l.href=LOGO;document.head.appendChild(l)}
+
+/* ---------- data ---------- */
+const blank=()=>({v:2,admin:null,pend:null,projects:[],leads:[],audit:[],seq:0,lock:{n:0,u:0},set:{wa:"2347046509848",th:"dark",pct:50,pr:[45000,75000,150000]}});
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){DB=blank()}
+function mig(d){if(d.users&&!d.admin){const o=d.users.find(u=>u.role==="owner")||d.users[0];if(o)d.admin={name:o.name,email:o.email,t:o.t}}delete d.users;d.pend=null;d.set=Object.assign(blank().set,d.set||{});d.lock=d.lock||{n:0,u:0};return d}
+DB=mig(DB);
+let SES=null;try{SES=sessionStorage.getItem("topp_ses")}catch(e){}
+let V={tab:"home",st:"all",q:"",sh:null,fn:null};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast("Storage is full. Export a backup, then delete old projects.");return false}}
+const me=()=>SES&&DB.admin?DB.admin:null;
+const canW=()=>true,isO=()=>true;
+function log(txt){DB.audit.unshift({t:now(),by:(me()||{}).name||"System",txt});DB.audit.length=Math.min(DB.audit.length,300)}
+async function hp(pw,salt){const b=new TextEncoder().encode(salt+":"+pw);if(window.crypto&&crypto.subtle){const d=await crypto.subtle.digest("SHA-256",b);return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")}let h=5381;for(const c of b)h=(h*33^c)>>>0;return"w"+h}
+const has=(p,part)=>p.pay.some(x=>x.part===part);
+const paid=p=>p.pay.reduce((a,x)=>a+x.amount,0);
+const dep=p=>Math.round((p.price||0)*DB.set.pct/100),rem=p=>(p.price||0)-dep(p);
+const find=id=>DB.projects.find(p=>p.id===id);
+function waLink(num,text){let d=String(num||"").replace(/\D/g,"");if(d.startsWith("0"))d="234"+d.slice(1);else if(d.length===10)d="234"+d;return d?"https://wa.me/"+d+"?text="+encodeURIComponent(text):""}
+function msg(p){const n=p.name.split(" ")[0],pr=p.price?N(p.price):"to be confirmed",L=p.link?" "+p.link:"";
+ return["Hi "+n+", we received your project request "+p.ref+". A reviewer will read it and reply within 24 to 48 hours. TOPP Systems",
+ "Hi "+n+", we are reviewing your project "+p.ref+" and will send your written quote soon. TOPP Systems",
+ "Hi "+n+", your review for "+p.ref+" is ready. Price: "+pr+". Timeline: "+(p.tm||"to be agreed")+". Reply ACCEPT to continue or ask any question."+L,
+ "Hi "+n+", thank you for accepting "+p.ref+". To start, pay the first "+DB.set.pct+"% ("+N(dep(p))+")."+(p.link?" Pay here: "+p.link:" We will send payment details here."),
+ "Hi "+n+", your deposit for "+p.ref+" is confirmed. Work starts now and we will update you here.",
+ "Hi "+n+", work on "+p.ref+" is in progress. We will message you when your demo is ready.",
+ "Hi "+n+", your demo or draft for "+p.ref+" is ready."+L+" Review it and tell us what to change (two rounds included). The last "+(100-DB.set.pct)+"% ("+N(rem(p))+") releases your final files.",
+ "Hi "+n+", your final payment for "+p.ref+" is confirmed. Your final files are on the way.",
+ "Hi "+n+", your project "+p.ref+" is delivered."+L+" You have 30 days of support. Thank you for choosing TOPP Systems."][p.s]}
+
+/* ---------- toast, theme, idle ---------- */
+let tmr;
+function toast(m,undo){$("#ttx").textContent=m;const u=$("#tu");u.hidden=!undo;U=undo||null;$("#tt").classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>$("#tt").classList.remove("on"),undo?7000:3200)}
+let U=null;
+function theme(){document.documentElement.dataset.th=DB.set.th;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=DB.set.th==="dark"?"#0D0D11":"#f6f4ee"}
+let idle;function bump(){clearTimeout(idle);if(SES)idle=setTimeout(()=>out("Locked after 15 minutes without activity."),9e5)}
+["click","keydown","touchstart"].forEach(e=>addEventListener(e,bump,{passive:true}));
+addEventListener("storage",e=>{if(e.key===KEY&&SES){try{DB=JSON.parse(e.newValue)||DB}catch(x){}if(!me()){out("Signed out because the data changed in another tab.");return}if(!V.sh)render()}});
+
+/* ---------- auth: one admin, Gmail only, latest emailed code ---------- */
+const MAIL=false; /* set true when the backend emails the code; false shows the code on screen for testing */
+let A={email:"",name:"",code:""};
+const GM=/^[a-z0-9._+-]+@(gmail|googlemail)\.com$/;
+function authUI(step){
+ const a=$("#au"),c=$("#auc");a.classList.add("on");$("#app").innerHTML="";
+ const brand='<img src="'+LOGO+'" alt="TOPP Systems">',reg=!DB.admin;
+ if(step==="code")c.innerHTML=brand+'<h1>Enter your code</h1><p class="m">We sent a 6-digit code to <b>'+esc(A.email)+'</b>. Only the newest code works. It expires in 10 minutes.</p>'+(MAIL?"":'<div class="cd a" style="margin-top:14px"><span class="sm">Test mode. No email service is connected yet, so the code shows here. With the backend it arrives in your Gmail inbox.</span><div class="big g" style="letter-spacing:.12em">'+esc(A.code)+'</div></div>')+'<label class="f" for="a3">6-digit code</label><input id="a3" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456"><div class="er" id="ae"></div><button class="bt w" data-a="averify">'+(reg?"Verify and create admin":"Verify and sign in")+'</button><div class="acts"><button class="bt o s" data-a="aresend">Send a new code</button><button class="bt o s" data-a="aback">Use another Gmail</button></div>';
+ else c.innerHTML=brand+'<h1>'+(reg?"Register the admin":"Admin sign in")+'</h1><p class="m">'+(reg?"There is only one admin account. Use your Gmail address. Registration closes after this.":"Sign in with the admin Gmail. We send a one-time code.")+'</p>'+(reg?'<label class="f" for="a1">Your name</label><input id="a1" autocomplete="name">':"")+'<label class="f" for="a2">Gmail address</label><input id="a2" type="email" autocomplete="username" placeholder="you@gmail.com" value="'+esc(A.email)+'"><div class="er" id="ae"></div><button class="bt w" data-a="asend">Email me a code</button>';
+ const f=c.querySelector("input");if(f&&innerWidth>700)f.focus();
+ c.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")c.querySelector("button[data-a]").click()});
+}
+const ae=t=>{const e=$("#ae");if(e)e.textContent=t};
+const wait=()=>Math.ceil((DB.lock.u-now())/1e3);
+async function aSend(resend){
+ if(now()<DB.lock.u)return ae("Too many tries. Wait "+wait()+" seconds.");
+ const reg=!DB.admin;let em,nm="";
+ if(resend){em=A.email;nm=A.name}else{em=$("#a2").value.trim().toLowerCase();if(reg){nm=$("#a1").value.trim();if(nm.length<2)return ae("Enter your name.")}}
+ if(reg&&!GM.test(em))return ae("Use a Gmail address that ends in @gmail.com.");
+ if(!reg&&em!==DB.admin.email)return ae("This Gmail is not the admin account.");
+ if(DB.pend&&DB.pend.email===em&&now()-DB.pend.sent<3e4){const w=Math.ceil((3e4-(now()-DB.pend.sent))/1e3);return resend?toast("Wait "+w+" seconds before asking for another code."):ae("Wait "+w+" seconds before asking for another code.")}
+ const u=new Uint32Array(1);crypto.getRandomValues(u);const code=String(u[0]%1e6).padStart(6,"0");
+ DB.pend={email:em,hash:await hp(code,"code"),exp:now()+6e5,tries:0,sent:now()};save();A={email:em,name:nm,code};authUI("code");if(resend)toast("New code sent. The old one no longer works.")}
+async function aVerify(){
+ if(now()<DB.lock.u)return ae("Too many tries. Wait "+wait()+" seconds.");
+ const c=$("#a3").value.trim(),p=DB.pend;
+ if(!p||p.email!==A.email)return ae("Ask for a new code.");
+ if(now()>p.exp){DB.pend=null;save();return ae("This code expired. Send a new one.")}
+ if(!/^\d{6}$/.test(c))return ae("Enter the 6 digits.");
+ if(await hp(c,"code")!==p.hash){p.tries++;if(p.tries>=5){DB.pend=null;DB.lock={n:0,u:now()+6e4};save();return ae("Too many wrong codes. Wait 60 seconds, then ask for a new code.")}save();return ae("That code is not right. "+(5-p.tries)+" tries left.")}
+ DB.pend=null;if(!DB.admin){DB.admin={name:A.name,email:A.email,t:now()};log("Registered the admin account")}
+ SES="1";try{sessionStorage.setItem("topp_ses",SES)}catch(e){}log("Signed in");save();A={email:"",name:"",code:""};enter()}
+function out(m){if(me()){log("Signed out");save()}SES=null;try{sessionStorage.removeItem("topp_ses")}catch(e){}V.sh=null;sheet();authUI("email");if(m)ae(m)}
+function enter(){$("#au").classList.remove("on");V={tab:"home",st:"all",q:"",sh:null,fn:null};bump();render()}
+
+/* ---------- views ---------- */
+function tabs(){const t=[["home","hm","Home"],["projects","fd","Projects"],["leads","cl","Unfinished"]];t.push(["pay","wl","Money"]);t.push(["me","pr","Me"]);return t}
+function att(){const P=DB.projects,a=[];
+ const c1=P.filter(p=>p.s===0).length,c2=P.filter(p=>p.s===1&&now()-p.u>48*36e5).length,c3=P.filter(p=>p.s===3).length,c4=P.filter(p=>p.s===6).length,c5=DB.leads.filter(l=>l.st==="new").length;
+ if(c1)a.push({n:c1,t:c1+(c1>1?" new requests need":" new request needs")+" a review",go:["projects",0]});
+ if(c2)a.push({n:c2,t:c2+" under review for more than 48 hours",go:["projects",1],bad:1});
+ if(c3)a.push({n:c3,t:c3+" accepted, waiting to pay the deposit",go:["projects",3]});
+ if(c4)a.push({n:c4,t:c4+" demo ready, waiting for the final payment",go:["projects",6]});
+ if(c5)a.push({n:c5,t:c5+(c5>1?" people":" person")+" started a request and left",go:["leads"]});
+ return a}
+function render(){
+ if(!me()){out();return}
+ const u=me(),T=tabs(),a=att().filter(x=>x.go[0]!=="leads").length+0;
+ const nb={projects:DB.projects.filter(p=>p.s===0).length,leads:DB.leads.filter(l=>l.st==="new").length};
+ const v={home:vHome,projects:vProj,leads:vLeads,pay:vPay,me:vMe}[T.some(t=>t[0]===V.tab)?V.tab:"home"]();
+ $("#app").innerHTML='<header><img src="'+LOGO+'" alt=""><b class="h">TOPP <span class="g">Admin</span></b><span class="gr"></span><button class="ib" data-a="srch" aria-label="Search">'+I("sr")+'</button><button class="av" data-a="tab" data-i="me" aria-label="Profile">'+esc(ini(u.name))+'</button></header><main id="mn">'+v+'</main><nav aria-label="Main">'+T.map(t=>'<button data-a="tab" data-i="'+t[0]+'" class="'+(V.tab===t[0]?"on":"")+'">'+I(t[1])+t[2]+(nb[t[0]]?'<span class="bd">'+nb[t[0]]+'</span>':"")+'</button>').join("")+'</nav>';
+}
+function vHome(){
+ const P=DB.projects,rec=P.reduce((a,p)=>a+paid(p),0),q=P.filter(p=>p.price).reduce((a,p)=>a+p.price,0),pc=q?Math.min(100,rec/q*100):0;
+ const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
+ const mon=P.reduce((a,p)=>a+p.pay.filter(x=>x.t>=m0.getTime()).reduce((b,x)=>b+x.amount,0),0);
+ const act=P.filter(p=>p.s>=4&&p.s<8).length,done=P.filter(p=>p.s===8).length;
+ const A=att(),first=me().name.split(" ")[0];
+ const lines=DB.audit.slice(0,6).map(x=>'<div class="row"><div class="in"><b>'+esc(x.txt)+'</b><span>'+esc(x.by)+" · "+ago(x.t)+'</span></div></div>').join("");
+ return'<p class="sm">Hello, '+esc(first)+'</p><div class="cd" style="margin-top:6px"><span class="sm">'+(isO()?"Money received":"Projects in your queue")+'</span><div class="big g">'+(isO()?N(rec):P.length)+'</div>'+(isO()?'<div class="pgb"><i style="width:'+pc+'%"></i></div><span class="sm">'+Math.round(pc)+"% of "+N(q)+" quoted</span>":"")+'<div class="st"><div><b>'+(isO()?N(mon):P.filter(p=>p.s===0).length)+'</b><span>'+(isO()?"This month":"New")+'</span></div><div><b>'+act+'</b><span>In work</span></div><div><b>'+done+'</b><span>Delivered</span></div></div></div>'+
+ '<div class="tiles">'+(canW()?'<button class="tile" data-a="np">'+I("pl")+'<b>New request</b></button>':"")+'<button class="tile" data-a="srch">'+I("sr")+'<b>Find anyone</b></button><button class="tile" data-a="tab" data-i="leads">'+I("cl")+'<b>Unfinished</b></button>'+(isO()?'<button class="tile" data-a="tab" data-i="pay">'+I("wl")+'<b>Money</b></button>':'<button class="tile" data-a="tab" data-i="projects">'+I("fd")+'<b>Projects</b></button>')+'</div>'+
+ '<h2 style="margin:22px 0 12px">Needs attention</h2>'+(A.length?A.map((x,i)=>'<button class="cd '+(x.bad?"rd":"a")+'" data-a="att" data-i="'+i+'"><b>'+esc(x.t)+'</b></button>').join(""):'<div class="cd em">All clear. Nothing is waiting for you.</div>')+
+ '<h2 style="margin:22px 0 6px">Recent activity</h2><div class="cd">'+(lines||'<div class="em">Activity appears here as you work.</div>')+'</div>'}
+function plist(){
+ const q=V.q.toLowerCase().trim();
+ const L=DB.projects.filter(p=>(V.st==="all"||p.s===V.st)&&(!q||[p.name,p.ref,p.wa,p.topic,p.kind].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.u-a.u);
+ return L.length?L.map(p=>'<button class="row" data-a="op" data-i="'+p.id+'"><div class="in"><b>'+esc(p.name)+'</b><span>'+esc(p.ref)+" · "+esc(p.kind||"Project")+" · "+ago(p.u)+'</span></div><div style="text-align:right"><span class="tg '+(p.s===0?"go":p.s===8?"ok":"")+'">'+ST[p.s][1]+'</span>'+(p.price?'<div class="sm" style="margin-top:4px">'+N(p.price)+'</div>':"")+'</div></button>').join(""):'<div class="em">'+(DB.projects.length?"No projects match. Clear the search or pick another stage.":"No projects yet. Add the first request when someone messages you.")+(canW()&&!DB.projects.length?'<br><button class="bt" data-a="np">New request</button>':"")+'</div>'}
+function vProj(){
+ const cnt=i=>DB.projects.filter(p=>p.s===i).length;
+ return'<div class="top"><h2>Projects</h2>'+(canW()?'<button class="bt s" data-a="np">'+I("pl")+' New request</button>':"")+'</div><input id="pq" type="search" placeholder="Search name, reference, topic or number" value="'+esc(V.q)+'" aria-label="Search projects"><div class="chips" style="margin-top:12px"><button class="chip '+(V.st==="all"?"on":"")+'" data-a="st" data-i="all">All '+DB.projects.length+'</button>'+ST.map((s,i)=>'<button class="chip '+(V.st===i?"on":"")+'" data-a="st" data-i="'+i+'">'+s[1]+" "+cnt(i)+'</button>').join("")+'</div><div class="cd" id="pl">'+plist()+'</div>'+(DB.projects.length?'<button class="bt o s" data-a="csvp">Export projects (CSV)</button>':"")}
+function vLeads(){
+ const L=DB.leads.slice().sort((a,b)=>b.t-a.t);
+ return'<div class="top"><h2>Started but not finished</h2>'+(canW()?'<button class="bt s" data-a="nl">'+I("pl")+' Add</button>':"")+'</div><p class="m" style="margin-bottom:14px">People who began a request or messaged you but have not sent a full brief. Follow up in one tap.</p><div class="cd">'+(L.length?L.map(l=>'<div class="row"><div class="in"><b>'+esc(l.name||"No name")+'</b><span>'+esc(l.note||"No note")+" · "+(l.step?"stopped at step "+esc(l.step)+" · ":"")+ago(l.t)+'</span></div><span class="tg '+(l.st==="new"?"go":"ok")+'">'+(l.st==="new"?"New":"Messaged")+'</span></div><div class="acts" style="margin:0 0 10px">'+(waLink(l.wa,"x")?'<a class="bt s" target="_blank" rel="noopener" href="'+waLink(l.wa,"Hi"+(l.name?" "+l.name.split(" ")[0]:"")+", this is TOPP Systems. You started a project request and did not finish. Need help completing it? Reply here and we will help.")+'" data-a="lm" data-i="'+l.id+'">Message</a>':'<span class="tg rd">No number</span>')+(canW()?'<button class="bt o s" data-a="lp" data-i="'+l.id+'">Make project</button><button class="bt r s" data-a="ld" data-i="'+l.id+'">Delete</button>':"")+'</div>').join(""):'<div class="em">No unfinished requests. When someone messages you but does not finish, add them here.</div>')+'</div>'}
+function vPay(){
+ const P=DB.projects,all=P.flatMap(p=>p.pay.map(x=>Object.assign({p},x))).sort((a,b)=>b.t-a.t);
+ const tot=all.reduce((a,x)=>a+x.amount,0),wd=P.filter(p=>p.s===3).reduce((a,p)=>a+dep(p),0),wf=P.filter(p=>p.s===6).reduce((a,p)=>a+rem(p),0);
+ return'<div class="top"><h2>Money</h2></div><div class="cd"><span class="sm">Received in total</span><div class="big g">'+N(tot)+'</div><div class="st"><div><b>'+N(wd)+'</b><span>Deposits due</span></div><div><b>'+N(wf)+'</b><span>Finals due</span></div><div><b>'+all.length+'</b><span>Payments</span></div></div></div><div class="cd">'+(all.length?all.map(x=>'<button class="row" data-a="op" data-i="'+x.p.id+'"><div class="in"><b>'+esc(x.p.name)+" · "+(x.part===1?"Deposit":"Final payment")+'</b><span>'+esc(x.p.ref)+" · "+fd(x.t)+(x.ref?" · "+esc(x.ref):"")+'</span></div><b class="g">'+N(x.amount)+'</b></button>').join(""):'<div class="em">No payments yet. Record each deposit and final payment inside its project.</div>')+'</div>'+(all.length?'<button class="bt o s" data-a="csvm">Export payments (CSV)</button>':"")}
+
+function vMe(){
+ const u=me(),s=DB.set;
+ return'<div class="top"><h2>Me</h2></div><div class="cd"><div class="row" style="padding:0;border:0"><div class="av">'+esc(ini(u.name))+'</div><div class="in"><b>'+esc(u.name)+'</b><span>'+esc(u.email)+'</span></div><span class="tg go">Admin</span></div><p class="sm" style="margin-top:10px">Only this Gmail can sign in, with a fresh code each time.</p></div>'+
+ '<div class="cd"><div class="row" style="padding:0;border:0"><div class="in"><b>Light theme</b><span>Matches the public site</span></div><button class="tog '+(s.th==="light"?"on":"")+'" data-a="th" role="switch" aria-checked="'+(s.th==="light")+'" aria-label="Light theme"></button></div></div>'+
+ '<div class="cd"><h3>Business settings</h3><label class="f" for="s1">WhatsApp number (with country code)</label><input id="s1" inputmode="numeric" value="'+esc(s.wa)+'"><label class="f" for="s2">First payment (percent of price)</label><input id="s2" type="number" min="10" max="90" value="'+s.pct+'"><label class="f">Plan prices (NGN): Starter, Standard, Complete</label><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><input id="s3" type="number" min="0" value="'+s.pr[0]+'" aria-label="Starter"><input id="s4" type="number" min="0" value="'+s.pr[1]+'" aria-label="Standard"><input id="s5" type="number" min="0" value="'+s.pr[2]+'" aria-label="Complete"></div><div class="er" id="se"></div><button class="bt w" data-a="ss">Save settings</button></div>'+
+ '<div class="cd"><h3>Your data</h3><p class="m" style="margin-bottom:10px">Everything is stored in this browser until the backend is connected. Export a backup often and keep it safe.</p><div class="acts"><button class="bt o s" data-a="exj">Export backup</button><button class="bt o s" data-a="imj">Restore backup</button><button class="bt r s" data-a="wipe">Erase all data</button></div><input id="fi" type="file" accept="application/json" hidden></div>'+
+ '<div class="cd"><h3>Activity log</h3>'+(DB.audit.length?DB.audit.slice(0,30).map(x=>'<div class="row"><div class="in"><b style="white-space:normal">'+esc(x.txt)+'</b><span>'+fd(x.t)+" "+new Date(x.t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</span></div></div>').join(""):'<div class="em">Nothing yet.</div>')+'</div>'+
+ '<button class="bt r w" data-a="out">Sign out</button>'}
+/* ---------- sheets ---------- */
+function sheet(){const o=$("#ov"),s=V.sh;if(!s){o.classList.remove("on");o.innerHTML="";return}
+ const h={p:shP,f:shF,l:shL,s:shS,c:shC}[s.t](s);
+ if(h==null){V.sh=null;return sheet()}
+ o.innerHTML='<div class="sh" role="dialog" aria-modal="true">'+h+'</div>';o.classList.add("on")}
+const hd=(t,sub)=>'<div class="hd"><div><h2>'+t+'</h2>'+(sub?'<span class="sm">'+sub+'</span>':"")+'</div><button class="bt o s" data-a="x">Close</button></div>';
+function opts(a,v){return a.map(x=>'<option'+(x===v?" selected":"")+'>'+esc(x)+'</option>').join("")}
+function shP(s){const p=find(s.id);if(!p)return null;
+ const nx=p.s<8?ST[p.s+1][1]:"",link=waLink(p.wa,msg(p));
+ let nb="";
+ if(canW()&&p.s<8){nb=p.s===3?(isO()?'<button class="bt" data-a="rp" data-i="'+p.id+'" data-n="1">Record deposit</button>':'<span class="tg">Owner records the deposit</span>'):p.s===6?(isO()?'<button class="bt" data-a="rp" data-i="'+p.id+'" data-n="2">Record final payment</button>':'<span class="tg">Owner records the final payment</span>'):'<button class="bt" data-a="nx" data-i="'+p.id+'">Move to '+nx+'</button>'}
+ const pay=[1,2].map(n=>{const x=p.pay.find(y=>y.part===n);return'<div class="row"><div class="in"><b>'+(n===1?"Deposit ("+DB.set.pct+"%)":"Final payment ("+(100-DB.set.pct)+"%)")+'</b><span>'+(x?fd(x.t)+(x.ref?" · "+esc(x.ref):"")+" · "+esc(x.by):"Expected "+(p.price?N(n===1?dep(p):rem(p)):"after you set a price"))+'</span></div>'+(x?'<span class="tg ok">'+N(x.amount)+'</span>'+(isO()?'<button class="bt r s" data-a="vp" data-i="'+p.id+'" data-n="'+n+'">Void</button>':""):'<span class="tg">Not paid</span>')+'</div>'}).join("");
+ const f=s.pay?'<div class="cd a"><h3>Record '+(s.pay===1?"deposit":"final payment")+'</h3><label class="f" for="pa">Amount received (NGN)</label><input id="pa" type="number" min="1" value="'+(s.pay===1?dep(p):rem(p))+'"><label class="f" for="pm">Paid by</label><select id="pm"><option>Paystack</option><option>Bank transfer</option><option>Cash</option></select><label class="f" for="pf">Reference or receipt number</label><input id="pf" placeholder="e.g. Paystack reference"><div class="er" id="fe"></div><div class="acts"><button class="bt" data-a="sp" data-i="'+p.id+'">Save payment</button><button class="bt o" data-a="rp0" data-i="'+p.id+'">Cancel</button></div></div>':"";
+ const dl=[["WhatsApp",p.wa],["School",p.school],["Kind",p.kind],["Topic",p.topic],["Needs",(p.svc||[]).join(", ")],["Timeline",p.tm],["Budget",p.bg],["Added",fd(p.t)+" by "+esc(p.by||"")]].filter(x=>x[1]).map(x=>"<dt>"+x[0]+"</dt><dd>"+(x[0]==="Added"?x[1]:esc(x[1]))+"</dd>").join("");
+ return hd(esc(p.name),esc(p.ref))+'<div class="tl">'+ST.map((x,i)=>'<i class="'+(i<=p.s?"on":"")+'"></i>'+(i<8?'<u class="'+(i<p.s?"on":"")+'"></u>':"")).join("")+'</div><p><b class="g">'+ST[p.s][1]+'</b>'+(nx?'<span class="m"> · next: '+nx+'</span>':'<span class="m"> · complete</span>')+'</p>'+
+ '<div class="acts">'+nb+(link?'<a class="bt o" target="_blank" rel="noopener" href="'+link+'" data-a="wl" data-i="'+p.id+'">WhatsApp client</a>':"")+'</div><div class="er" id="fe"></div>'+
+ '<div class="cd" style="margin-top:12px"><h3>Quote</h3><label class="f" for="pp">Price (NGN)</label><input id="pp" type="number" min="0" step="500" value="'+(p.price||"")+'" '+(canW()?"":"disabled")+'><div class="chips" style="margin:8px 0 0">'+["Starter","Standard","Complete"].map((n,i)=>'<button class="chip" data-a="qp" data-n="'+DB.set.pr[i]+'">'+n+" "+DB.set.pr[i].toLocaleString("en-NG")+'</button>').join("")+'</div><label class="f" for="pl2">Link for the client (payment, demo or files)</label><input id="pl2" type="url" placeholder="https://" value="'+esc(p.link||"")+'" '+(canW()?"":"disabled")+'>'+(canW()?'<button class="bt o s" style="margin-top:10px" data-a="sq" data-i="'+p.id+'">Save price and link</button>':"")+'</div>'+
+ (isO()||p.pay.length?'<div class="cd"><h3>Payments</h3>'+pay+'</div>'+f:"")+
+ '<div class="cd"><h3>Brief</h3><dl class="kv">'+dl+'</dl>'+(canW()?'<button class="bt o s" style="margin-top:12px" data-a="ep" data-i="'+p.id+'">Edit details</button>':"")+'</div>'+
+ '<div class="cd"><h3>Notes</h3>'+(canW()?'<textarea id="nt" placeholder="Write a note for the team"></textarea><button class="bt o s" style="margin-top:8px" data-a="an" data-i="'+p.id+'">Add note</button>':"")+(p.notes.length?p.notes.map(n=>'<div class="row"><div class="in"><b style="white-space:normal">'+esc(n.txt)+'</b><span>'+esc(n.by)+" · "+ago(n.t)+'</span></div></div>').join(""):'<p class="sm" style="margin-top:8px">No notes yet.</p>')+'</div>'+
+ '<div class="cd"><h3>History</h3>'+p.hist.slice().reverse().map(h=>'<div class="row"><div class="in"><b style="white-space:normal">'+esc(h.txt)+'</b><span>'+esc(h.by)+" · "+ago(h.t)+'</span></div></div>').join("")+'</div>'+
+ (isO()?'<button class="bt r w" data-a="dp" data-i="'+p.id+'">Delete this project</button>':"")}
+function shF(s){const p=s.id?find(s.id):null,d=p||s.pre||{};if(s.id&&!p)return null;
+ return hd(p?"Edit details":"New request",p?esc(p.ref):"Log a request that came in by WhatsApp or in person")+
+ '<label class="f" for="f1">Full name</label><input id="f1" autocomplete="off" value="'+esc(d.name||"")+'"><label class="f" for="f2">WhatsApp number</label><input id="f2" inputmode="tel" placeholder="0803 000 0000" value="'+esc(d.wa||"")+'"><label class="f" for="f3">School or department (optional)</label><input id="f3" value="'+esc(d.school||"")+'"><label class="f" for="f4">Kind of project</label><select id="f4">'+opts(KINDS,d.kind)+'</select><label class="f" for="f5">Topic or description</label><textarea id="f5">'+esc(d.topic||"")+'</textarea><label class="f">What do they need?</label>'+FT.map(x=>'<label class="ck"><input type="checkbox" name="fs" value="'+esc(x)+'"'+((d.svc||[]).includes(x)?" checked":"")+'>'+esc(x)+'</label>').join("")+'<label class="f" for="f6">When do they need it?</label><select id="f6">'+opts(TMS,d.tm)+'</select><label class="f" for="f7">Budget range</label><select id="f7">'+opts(BG,d.bg)+'</select><div class="er" id="fe"></div><button class="bt w" data-a="sf" data-i="'+(p?p.id:"")+'" data-n="'+(s.lead||"")+'">'+(p?"Save changes":"Add request")+'</button>'}
+function shL(){return hd("Add unfinished request","Someone who started and did not finish")+'<label class="f" for="l1">Name (optional)</label><input id="l1"><label class="f" for="l2">WhatsApp number</label><input id="l2" inputmode="tel" placeholder="0803 000 0000"><label class="f" for="l3">What did they want?</label><input id="l3" placeholder="e.g. Final year project on crop disease"><label class="f" for="l4">Stopped at step (1 to 7, optional)</label><input id="l4" type="number" min="1" max="7"><div class="er" id="fe"></div><button class="bt w" data-a="sl">Save</button>'}
+function shS(){return hd("Find anyone")+'<input id="sq" type="search" placeholder="Name, reference, number or topic" autocomplete="off"><div id="sr" style="margin-top:10px"></div>'}
+function sres(q){q=q.toLowerCase().trim();const el=$("#sr");if(!el)return;if(!q){el.innerHTML='<p class="sm">Type to search projects and unfinished requests.</p>';return}
+ const P=DB.projects.filter(p=>[p.name,p.ref,p.wa,p.topic].join(" ").toLowerCase().includes(q)).slice(0,8),L=DB.leads.filter(l=>[l.name,l.wa,l.note].join(" ").toLowerCase().includes(q)).slice(0,5);
+ el.innerHTML=(P.map(p=>'<button class="row" data-a="op" data-i="'+p.id+'"><div class="in"><b>'+esc(p.name)+'</b><span>'+esc(p.ref)+" · "+esc(p.topic||p.kind||"")+'</span></div><span class="tg">'+ST[p.s][1]+'</span></button>').join("")+L.map(l=>'<button class="row" data-a="tab" data-i="leads"><div class="in"><b>'+esc(l.name||"No name")+'</b><span>Unfinished · '+esc(l.note||"")+'</span></div></button>').join(""))||'<div class="em">No match.</div>'}
+function shC(s){return hd(esc(s.title))+'<p class="m" style="margin:6px 0 16px">'+esc(s.txt)+'</p>'+(s.type?'<input id="cf" placeholder="Type '+esc(s.type)+'" autocomplete="off"><div class="er" id="fe"></div>':"")+'<div class="acts"><button class="bt '+(s.red?"r":"")+'" data-a="cy">'+esc(s.btn)+'</button><button class="bt o" data-a="x">Cancel</button></div>'}
+const fe=t=>{const e=$("#fe");if(e)e.textContent=t};
+const ask=(title,txt,btn,fn,red,type)=>{V.sh={t:"c",title,txt,btn,red,type};V.fn=fn;sheet()};
+
+/* ---------- project actions ---------- */
+function chk(p,to){
+ if(to>p.s){if(to!==p.s+1)return"Move one stage at a time.";if(to===2&&!(p.price>0))return"Set a price before sending the review.";if(to===4||to===7)return"This stage unlocks when you record the payment.";if(to===5&&!has(p,1))return"Record the deposit first.";if(to===8&&!has(p,2))return"Record the final payment first."}
+ else{if(to<4&&has(p,1))return"A deposit is recorded. Void it first if it was a mistake.";if(to<7&&has(p,2))return"A final payment is recorded. Void it first if it was a mistake."}
+ return""}
+function move(p,to,why){const prev={s:p.s,u:p.u,h:p.hist.length};
+ p.hist.push({t:now(),by:me().name,txt:ST[p.s][1]+" to "+ST[to][1]+(why?" · "+why:"")});p.s=to;p.u=now();log(p.ref+": "+ST[prev.s][1]+" to "+ST[to][1]);save();return prev}
+function newProject(d){const y=new Date().getFullYear();const p=Object.assign({id:uid(),ref:"TS-"+y+"-"+String(++DB.seq).padStart(4,"0"),s:0,t:now(),u:now(),price:null,link:"",pay:[],notes:[],hist:[{t:now(),by:me().name,txt:"Request received"}],by:me().name},d);DB.projects.push(p);log("Added request "+p.ref+" for "+p.name);return p}
+function saveForm(id,leadId){
+ const name=$("#f1").value.trim(),wa=$("#f2").value.trim();if(name.length<2)return fe("Enter the client's name.");if(String(wa).replace(/\D/g,"").length<10)return fe("Enter a valid WhatsApp number, at least 10 digits.");
+ const d={name,wa,school:$("#f3").value.trim(),kind:$("#f4").value,topic:$("#f5").value.trim(),svc:[...document.querySelectorAll('input[name=fs]:checked')].map(x=>x.value),tm:$("#f6").value,bg:$("#f7").value};
+ if(id){const p=find(id);Object.assign(p,d);p.hist.push({t:now(),by:me().name,txt:"Details edited"});log("Edited "+p.ref);save();V.sh={t:"p",id};toast("Saved");}
+ else{const p=newProject(d);if(leadId){DB.leads=DB.leads.filter(l=>l.id!==leadId)}save();V.sh={t:"p",id:p.id};V.tab="projects";toast("Added "+p.ref)}
+ render();sheet()}
+async function act(a,el){const i=el.dataset.i,n=el.dataset.n,p=i?find(i):null;
+ switch(a){
+ case"asend":return aSend();case"aresend":return aSend(1);case"averify":return aVerify();case"aback":A={email:"",name:"",code:""};authUI("email");return;case"out":return out();
+ case"tab":V.tab=i;V.sh=null;sheet();render();scrollTo(0,0);return;
+ case"st":V.st=i==="all"?"all":+i;render();return;
+ case"att":{const x=att()[+i];V.tab=x.go[0];if(x.go[1]!=null)V.st=x.go[1];render();scrollTo(0,0);return}
+ case"x":V.sh=null;sheet();return;
+ case"srch":V.sh={t:"s"};sheet();$("#sq").focus();sres("");return;
+ case"op":V.sh={t:"p",id:i};sheet();return;
+ case"np":if(!canW())return;V.sh={t:"f"};sheet();return;
+ case"ep":V.sh={t:"f",id:i};sheet();return;
+ case"sf":return saveForm(i,n);
+ case"nx":{const to=p.s+1,e=chk(p,to);if(e)return fe(e);const pv=move(p,to);render();sheet();
+  toast(p.ref+" is now "+ST[to][1],()=>{p.s=pv.s;p.u=pv.u;p.hist.length=pv.h;log("Undid stage change on "+p.ref);save();render();if(V.sh&&V.sh.id===p.id)sheet()});return}
+ case"qp":{const e=$("#pp");e.value=n;return}
+ case"sq":{const v=Number($("#pp").value)||null,l=$("#pl2").value.trim();if(v!=null&&v<0)return fe("Price cannot be negative.");if(l&&!/^https?:\/\//i.test(l))return fe("The link must start with https://");
+  if(p.price!==v||p.link!==l){if(has(p,1)&&v!==p.price)return fe("The price cannot change after a payment is recorded.");p.hist.push({t:now(),by:me().name,txt:"Price "+(v?N(v):"cleared")+(l?" · link set":"")});p.price=v;p.link=l;log("Updated price/link for "+p.ref);save()}render();sheet();toast("Saved");return}
+ case"rp":if(!isO())return;if(!p.price)return fe("Set the price first, then record the payment.");V.sh={t:"p",id:i,pay:+n};sheet();return;
+ case"rp0":V.sh={t:"p",id:i};sheet();return;
+ case"sp":{const part=V.sh.pay,amt=Math.round(Number($("#pa").value)),ref=$("#pf").value.trim();
+  if(!isO())return fe("Only the owner records payments.");if(!(amt>0))return fe("Enter the amount received.");if(has(p,part))return fe("This payment is already recorded.");
+  if(part===1&&p.s!==3)return fe("Move the project to Accepted before recording the deposit.");if(part===2&&p.s!==6)return fe("Record the final payment after the demo is ready.");
+  if(ref&&DB.projects.some(q=>q.pay.some(x=>x.ref&&x.ref.toLowerCase()===ref.toLowerCase())))return fe("That reference is already used on another payment.");
+  p.pay.push({part,amount:amt,ref,method:$("#pm").value,t:now(),by:me().name});move(p,part===1?4:7,N(amt)+" received");log("Recorded "+(part===1?"deposit":"final payment")+" "+N(amt)+" for "+p.ref);save();V.sh={t:"p",id:i};render();sheet();toast("Payment recorded. Stage updated.");return}
+ case"vp":{if(!isO())return;ask("Void this payment?","This removes the recorded payment and moves the project back one stage. Use it only to fix a mistake.","Void payment",()=>{p.pay=p.pay.filter(x=>x.part!==+n);const to=+n===1?3:6;p.hist.push({t:now(),by:me().name,txt:"Payment voided"});p.s=to;p.u=now();log("Voided payment "+n+" on "+p.ref);save();V.sh={t:"p",id:i};render();sheet();toast("Payment voided")},true);return}
+ case"an":{const t=$("#nt").value.trim();if(!t)return fe("Write a note first.");p.notes.unshift({t:now(),by:me().name,txt:t});log("Note on "+p.ref);save();sheet();return}
+ case"wl":p.hist.push({t:now(),by:me().name,txt:"Opened WhatsApp to message the client"});save();return;
+ case"dp":ask("Delete "+p.ref+"?","This permanently removes the project, its notes and payment records. Type DELETE to confirm.","Delete project",()=>{DB.projects=DB.projects.filter(x=>x.id!==p.id);log("Deleted project "+p.ref);save();V.sh=null;render();sheet();toast("Deleted "+p.ref)},true,"DELETE");return;
+ /* leads */
+ case"nl":if(canW()){V.sh={t:"l"};sheet()}return;
+ case"sl":{const w=$("#l2").value.trim(),nm=$("#l1").value.trim(),nt=$("#l3").value.trim();if(!nm&&!w&&!nt)return fe("Add a name, number or note.");
+  DB.leads.push({id:uid(),name:nm,wa:w,note:nt,step:$("#l4").value||"",t:now(),st:"new"});log("Added unfinished request"+(nm?" from "+nm:""));save();V.sh=null;render();sheet();toast("Saved");return}
+ case"lm":{const l=DB.leads.find(x=>x.id===i);if(l){l.st="messaged";log("Messaged "+(l.name||l.wa));save();setTimeout(render,300)}return}
+ case"lp":{const l=DB.leads.find(x=>x.id===i);V.sh={t:"f",pre:{name:l.name,wa:l.wa,topic:l.note},lead:l.id};sheet();return}
+ case"ld":{const l=DB.leads.find(x=>x.id===i),k=DB.leads.indexOf(l);DB.leads.splice(k,1);save();render();toast("Deleted",()=>{DB.leads.splice(k,0,l);save();render()});return}
+ /* me */
+ case"th":DB.set.th=DB.set.th==="dark"?"light":"dark";save();theme();render();return;
+ case"ss":{const w=$("#s1").value.replace(/\D/g,""),pc=Math.round(Number($("#s2").value)),pr=[3,4,5].map(k=>Math.round(Number($("#s"+k).value)));
+  if(w.length<10)return $("#se").textContent="Enter the WhatsApp number with country code.";if(!(pc>=10&&pc<=90))return $("#se").textContent="First payment must be between 10 and 90 percent.";if(pr.some(x=>!(x>=0)))return $("#se").textContent="Enter all three prices.";
+  DB.set.wa=w;DB.set.pct=pc;DB.set.pr=pr;log("Changed business settings");save();$("#se").textContent="";toast("Settings saved");return}
+ case"exj":{dl("topp-backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(DB),"application/json");log("Exported backup");save();return}
+ case"imj":$("#fi").click();return;
+ case"wipe":ask("Erase all data?","This deletes every project, payment, note and the admin account in this browser. You will register again. Export a backup first. Type ERASE to confirm.","Erase everything",()=>{DB=blank();localStorage.removeItem(KEY);SES=null;sessionStorage.removeItem("topp_ses");V.sh=null;sheet();authUI("email")},true,"ERASE");return;
+ case"cy":{const s=V.sh;if(s.type&&$("#cf").value.trim()!==s.type)return fe("Type "+s.type+" exactly to continue.");const f=V.fn;V.fn=null;f();return}
+ case"csvp":csv("projects.csv",[["Reference","Name","WhatsApp","School","Kind","Topic","Stage","Price","Paid","Added"]].concat(DB.projects.map(p=>[p.ref,p.name,p.wa,p.school,p.kind,p.topic,ST[p.s][1],p.price||"",paid(p),new Date(p.t).toISOString().slice(0,10)])));return;
+ case"csvm":csv("payments.csv",[["Reference","Client","Part","Amount","Method","Payment ref","Date","Recorded by"]].concat(DB.projects.flatMap(p=>p.pay.map(x=>[p.ref,p.name,x.part===1?"Deposit":"Final",x.amount,x.method,x.ref,new Date(x.t).toISOString().slice(0,10),x.by]))));return;
+ }}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
+function csv(name,rows){dl(name,rows.map(r=>r.map(v=>{v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}).join(",")).join("\n"),"text/csv");log("Exported "+name);save()}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ if(e.target.id==="ov"){V.sh=null;sheet();return}
+ if(e.target.id==="tu"){if(U){U();U=null}$("#tt").classList.remove("on");return}
+ const el=e.target.closest("[data-a]");if(!el)return;
+ if(el.tagName==="A"&&el.dataset.a!=="wl"&&el.dataset.a!=="lm")e.preventDefault();
+ act(el.dataset.a,el).catch(x=>toast("Something went wrong: "+(x.message||x)))});
+document.addEventListener("input",e=>{
+ if(e.target.id==="pq"){V.q=e.target.value;$("#pl").innerHTML=plist()}
+ if(e.target.id==="sq")sres(e.target.value)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&V.sh){V.sh=null;sheet()}});
+document.addEventListener("change",e=>{
+ if(e.target.id!=="fi")return;const f=e.target.files[0];e.target.value="";if(!f)return;
+ const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(x){return toast("That file is not a valid backup.")}
+  if(!d||!Array.isArray(d.projects)||!(d.admin||Array.isArray(d.users)))return toast("That file is not a TOPP backup.");
+  ask("Restore this backup?","It replaces everything now in this browser with "+d.projects.length+" projects from the file, and the admin Gmail saved in it.","Restore",()=>{DB=mig(Object.assign(blank(),d));save();theme();if(!DB.admin){out();return}V.sh=null;render();sheet();toast("Backup restored")})};r.readAsText(f)});
+
+/* ---------- boot ---------- */
+theme();
+if(SES&&me()){$("#au").classList.remove("on");bump();render()}else{SES=null;authUI("email")}
+</script></body></html>
