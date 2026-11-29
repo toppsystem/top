@@ -62,6 +62,6 @@ export async function settleLead(env, leadId, userId) {
     '&status=eq.pending&created_at=gte.' + encodeURIComponent(new Date(Date.now() - 48 * 36e5).toISOString()) +
     '&order=created_at.desc&limit=5&select=reference';
   const a = await sb(env, q);
-  for (const x of (a.data || [])) { const r = await settle(env, x.reference); if (r.status === 'success') return r; }
+  for (const x of (Array.isArray(a.data) ? a.data : [])) { const r = await settle(env, x.reference); if (r.status === 'success') return r; }
   return { status: 'pending' };
 }
