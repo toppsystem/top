@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
   const ref = lead.ref + '-P' + part + '-' + crypto.randomUUID().replace(/-/g, '').slice(0, 10);
   const ins = await sb(env, '/rest/v1/payment_attempts', { method: 'POST', headers: { Prefer: 'return=minimal' },
     body: JSON.stringify({ reference: ref, lead_id: lead.id, user_id: lead.user_id, part, amount: p.amount }) });
-  if (!ins.ok) return json({ error: 'Could not create the link.' }, 500, h);
+  if (!ins.ok) return json({ error: 'Could not create the link: ' + String((ins.data && (ins.data.message || ins.data.hint)) || ins.status).slice(0, 160) }, 500, h);
   const init = await fetch('https://api.paystack.co/transaction/initialize', { method: 'POST',
     headers: { Authorization: 'Bearer ' + env.PAYSTACK_SECRET, 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, amount: p.amount * 100, currency: 'NGN', reference: ref,
