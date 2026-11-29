@@ -52,7 +52,7 @@ export async function onRequest(context) {
     res = await next();
   } catch (e) {
     res = new Response(
-      JSON.stringify({ error: "Server error", detail: String((e && e.message) || e).slice(0, 200) }),
+      JSON.stringify({ error: "Server error: " + String((e && e.message) || e).slice(0, 200) }),
       { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }
