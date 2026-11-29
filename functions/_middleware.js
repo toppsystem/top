@@ -12,21 +12,6 @@ export async function onRequest(context) {
 
   const origin = request.headers.get("Origin") || "";
 
-  // TEMPORARY debug route: open /api/cors-debug in the browser. Shows only origin names, no secrets.
-  if (url.pathname === "/api/cors-debug") {
-    const list = String(env.ALLOWED_ORIGINS || "").split(/[\s,]+/).map((x) => x.trim().replace(/\/+$/, "")).filter(Boolean);
-    return new Response(JSON.stringify({
-      middleware_live: true,
-      allowed_origins_variable_found: !!env.ALLOWED_ORIGINS,
-      allowed_origins_parsed: list,
-      github_io_matches: list.includes("https://toppsystem.github.io"),
-      has_service_key: !!env.SUPABASE_SERVICE_KEY,
-      has_paystack_secret: !!env.PAYSTACK_SECRET,
-      has_supabase_url: !!env.SUPABASE_URL,
-      has_anon_key: !!env.SUPABASE_ANON_KEY,
-      has_site_url: !!env.SITE_URL
-    }, null, 2), { headers: { "Content-Type": "application/json" } });
-  }
   const allowed = String(env.ALLOWED_ORIGINS || "")
     .split(/[\s,]+/)
     .map((s) => s.trim().replace(/\/+$/, ""))
