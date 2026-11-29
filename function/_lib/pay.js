@@ -9,8 +9,11 @@ export const json = (d, s, h) => new Response(JSON.stringify(d), { status: s || 
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(h || {}) } });
 
 export async function sb(env, path, opt = {}) {
-  const r = await fetch(env.SUPABASE_URL + path, { ...opt, headers: { apikey: env.SUPABASE_SERVICE_KEY,
-    Authorization: 'Bearer ' + env.SUPABASE_SERVICE_KEY, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+  const k = env.SUPABASE_SERVICE_KEY || '';
+  // New sb_secret_... keys are not JWTs: send them only as apikey. Old service_role JWT keys go in both.
+  const auth = k.startsWith('eyJ') ? { Authorization: 'Bearer ' + k } : {};
+  const r = await fetch(env.SUPABASE_URL + path, { ...opt, headers: { apikey: k, ...auth,
+    'Content-Type': 'application/json', ...(opt.headers || {}) } });
   const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
   return { ok: r.ok, status: r.status, data: d };
 }
@@ -62,4 +65,3 @@ export async function settleLead(env, leadId, userId) {
   for (const x of (a.data || [])) { const r = await settle(env, x.reference); if (r.status === 'success') return r; }
   return { status: 'pending' };
 }
-
