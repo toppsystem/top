@@ -1,0 +1,15 @@
+{
+  "name": "UMYUK Campus Report Project Support Hub",
+  "short_name": "TOPP Hub",
+  "description": "Send your project, get a quote, pay and track progress. Powered by TOPP Systems.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F4EE",
+  "theme_color": "#F6F4EE",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
