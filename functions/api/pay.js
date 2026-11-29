@@ -1,5 +1,4 @@
-
-import { cors, json, sb, userFrom, settleLead } from '../_lib/pay.js';
+import { cors, json, sb, userFrom, settleLead, payLink } from '../_lib/pay.js';
 
 export const onRequestOptions = ({ request, env }) => new Response(null, { status: 204, headers: cors(env, request) });
 
@@ -24,17 +23,7 @@ export async function onRequestPost({ request, env }) {
   const done = await settleLead(env, lead.id, u.id);
   if (done.status === 'success' && done.part === part) return json({ status: 'success' }, 200, h);
 
-  const ref = lead.ref + '-P' + part + '-' + crypto.randomUUID().replace(/-/g, '').slice(0, 10);
-  const ins = await sb(env, '/rest/v1/payment_attempts', { method: 'POST', headers: { Prefer: 'return=minimal' },
-    body: JSON.stringify({ reference: ref, lead_id: lead.id, user_id: u.id, part, amount: p.amount }) });
-  if (!ins.ok) return json({ error: 'Could not start payment. Try again.' }, 500, h);
-
-  const init = await fetch('https://api.paystack.co/transaction/initialize', { method: 'POST',
-    headers: { Authorization: 'Bearer ' + env.PAYSTACK_SECRET, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: u.email, amount: p.amount * 100, currency: 'NGN', reference: ref,
-      callback_url: (env.SITE_URL || '').replace(/\/$/, '') + '/?pay=' + part,
-      metadata: { lead_id: lead.id, part, ref: lead.ref } }) });
-  const j = await init.json().catch(() => null);
-  if (!init.ok || !j || !j.data || !j.data.authorization_url) return json({ error: 'Paystack is not available. Try again.' }, 502, h);
-  return json({ url: j.data.authorization_url, reference: ref }, 200, h);
-                                                     }
+  const r = await payLink(env, lead, part, p.amount, u.email, u.id, 'client');
+  if (r.error) return json({ error: r.error }, r.code || 500, h);
+  return json({ url: r.url, reference: r.reference }, 200, h);
+}
