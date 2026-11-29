@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-th="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0D0D11">
+<title>TOPP Systems Admin</title>
+<link rel="icon" type="image/png" href="topp-icon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0D11;--sf:#141519;--ln:#2a2b33;--tx:#fff;--mu:#a2a4ae;--go:#E7AD09;--ok:#2bb67a;--rd:#e5484d;--bgr:13,13,17;color-scheme:dark}
+html[data-th=light]{--bg:#f6f4ee;--sf:#fff;--ln:#d8d3c6;--tx:#17171c;--mu:#5c5e68;--ok:#14804a;--rd:#c4262b;--bgr:246,244,238;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:99}
+button,a,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}a{text-decoration:none}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.h,h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800}
+h2{font-size:24px;line-height:1.15}h3{font-size:17px}
+.g{color:var(--go)}.m{color:var(--mu)}.sm{font-size:12.5px;color:var(--mu)}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--go);color:#0D0D11;font:800 15px Montserrat,sans-serif;border-radius:12px;padding:13px 18px;border:1px solid var(--go)}
+.bt.o{background:none;color:var(--tx);border-color:var(--ln);font-weight:600}
+.bt.r{background:none;color:var(--rd);border-color:var(--rd);font-weight:600}
+.bt.s{padding:8px 13px;font-size:13px;border-radius:10px}.bt.w{width:100%}.bt[disabled]{opacity:.45}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(var(--bgr),.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+header img{width:30px;height:30px;border-radius:7px}header .gr{flex:1}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--ln);display:grid;place-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:var(--go);color:#0D0D11;font:800 13px Montserrat;display:grid;place-items:center}
+main{max-width:780px;margin:0 auto;padding:20px 18px 120px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h2{flex:1}
+.cd{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px;display:block;width:100%;text-align:left}
+.cd.a{border-left:3px solid var(--go)}.cd.rd{border-left:3px solid var(--rd)}
+button.cd:hover{border-color:var(--go)}
+.cd h3{margin-bottom:4px}
+.big{font:800 clamp(34px,10vw,48px)/1.05 Montserrat,sans-serif;margin:4px 0}
+.pgb{height:5px;border-radius:3px;background:var(--ln);margin:10px 0 4px;overflow:hidden}.pgb i{display:block;height:100%;background:var(--go);border-radius:3px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.st b{display:block;font:800 22px Montserrat,sans-serif}.st span{font-size:12px;color:var(--mu)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:92px}
+.tile:hover{border-color:var(--go)}.tile svg{color:var(--go)}.tile b{font:800 14px Montserrat,sans-serif}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--ln);width:100%;text-align:left}
+.row:first-child{border-top:0}.row .in{flex:1;min-width:0}.row .in b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.row .in span{font-size:13px;color:var(--mu)}
+.tg{display:inline-block;border:1px solid var(--ln);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--mu);white-space:nowrap}
+.tg.go{border-color:var(--go);color:var(--go)}.tg.ok{border-color:var(--ok);color:var(--ok)}.tg.rd{border-color:var(--rd);color:var(--rd)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;font-size:13.5px;white-space:nowrap}
+.chip.on{background:var(--go);border-color:var(--go);color:#0D0D11;font-weight:600}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:12px}
+textarea{min-height:78px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--go);border-color:transparent}
+label.f{display:block;font-size:12.5px;color:var(--mu);margin:12px 0 4px}
+.ck{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0;color:var(--tx)}.ck input{width:20px;height:20px;flex:none;accent-color:var(--go)}
+.tl{display:flex;align-items:center;margin:14px 0 6px}.tl i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ln);flex:none}
+.tl i.on{background:var(--go);border-color:var(--go)}.tl u{flex:1;height:2px;background:var(--ln)}.tl u.on{background:var(--go)}
+.tog{width:50px;height:30px;border-radius:15px;background:var(--ln);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}.tog.on{background:var(--ok)}.tog.on::after{left:23px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:14px}.kv dt{color:var(--mu)}.kv dd{margin:0;word-break:break-word}
+.em{text-align:center;color:var(--mu);padding:28px 10px}.em .bt{margin-top:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts>*{flex:1 1 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:rgba(var(--bgr),.95);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px Montserrat,sans-serif;color:var(--mu);position:relative;min-width:0}
+nav button.on{color:var(--go)}nav .bd{position:absolute;top:-4px;left:calc(50% + 6px);background:var(--rd);color:#fff;font:700 10px Inter;border-radius:9px;padding:0 5px;min-width:16px;text-align:center}
+#ov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}#ov.on{display:flex}
+.sh{width:100%;max-width:620px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--ln);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.sh .hd{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}.sh .hd>div{flex:1;min-width:0}
+.er{color:var(--rd);font-size:13.5px;min-height:20px;margin-top:8px}
+#au{position:fixed;inset:0;z-index:95;background:var(--bg);overflow:auto;display:none;place-items:center;padding:24px}#au.on{display:grid}
+#au>div{width:100%;max-width:380px}#au img{width:54px;height:54px;border-radius:12px}#au h1{font-size:30px;margin:14px 0 6px;line-height:1.1}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:120;background:var(--tx);color:var(--bg);padding:11px 16px;border-radius:12px;display:none;align-items:center;gap:14px;font-size:14px;max-width:92%}#tt.on{display:flex}#tt button{color:var(--go);font-weight:800;filter:brightness(.8)}
+@media(min-width:860px){.sh{border-radius:22px;border-bottom:1px solid var(--ln);margin:auto}#ov{align-items:center}main{padding-top:28px}.tiles{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-hm" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="i-fd" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-cl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-wl" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></symbol>
+<symbol id="i-us" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 6M22 20c0-3-1.5-5-4-5.7"/></symbol>
+<symbol id="i-pr" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></symbol>
+<symbol id="i-sr" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-bl" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+</defs></svg>
+<div id="au"><div id="auc"></div></div>
+<div id="app"></div>
+<div id="ov"></div>
+<div id="tt"><span id="ttx"></span><button id="tu" hidden>Undo</button></div>
+<script>
+// js/config.js (public values only. The repo is public. Never put the service key here.)
+window.TOPP_CONFIG = {
+  SUPABASE_URL: "https://gubhsrfrmaisxnhesirb.supabase.co",   // <- replace in Phase 1
+  SUPABASE_KEY: "PUBLIC anon / publishable key only", // <- replace in Phase 1
+  SITE_URL: "https://toppsystem.github.io/top/",
+  WHATSAPP: "2347046509848",
+  TRACK_URL: "",            // set to "/api/track" after Cloudflare Functions are live (Batch 2)
+  MAX_FILE_MB: 5, MAX_FILES: 5,
+  ALLOWED: ["pdf","docx","pptx","png","jpg","jpeg","webp"]
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* topp-core.js: shared by index.html and admin.html. Public key only. */
+(function () {
+  var C = window.TOPP_CONFIG || {}, T = window.TOPP = { C: C, user: null, sb: null, S: {} };
+  T.ready = !!(window.supabase && C.SUPABASE_URL && C.SUPABASE_KEY && C.SUPABASE_URL.indexOf("PROJECT-REF") < 0);
+  if (T.ready) T.sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY,
+    { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
+  var UA = navigator.userAgent;
+  T.inApp = function () { return /FBAN|FBAV|Instagram|MicroMessenger|TikTok|Snapchat|; wv\)|Line\//i.test(UA) || (/iPhone|iPad/.test(UA) && !/Safari/.test(UA)); };
+  function setU(s) {
+    var u = s && s.user, m = (u && u.user_metadata) || {};
+    T.user = u ? { id: u.id, email: (u.email || "").toLowerCase(), name: m.full_name || m.name || (u.email || "").split("@")[0], avatar: m.avatar_url || "" } : null;
+  }
+  /* Google sign-in (PKCE). ret = what to do after coming back, e.g. "start" or "track" */
+  T.signIn = async function (after) {
+    try { localStorage.setItem("topp_after", after || ""); localStorage.setItem("topp_hash", location.hash || ""); } catch (e) {}
+    var r = await T.sb.auth.signInWithOAuth({ provider: "google",
+      options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } });
+    if (r.error) throw r.error;
+  };
+  T.signOut = async function () { try { await T.sb.auth.signOut(); } catch (e) {} setU(null); };
+  T.returning = function () { return /[?&]code=/.test(location.search) || !!localStorage.getItem("topp_after"); };
+  /* cb(user, event) runs once at start and again on sign-out */
+  T.init = async function (cb) {
+    if (!T.ready) { cb && cb(null, "OFF"); return; }
+    var s = (await T.sb.auth.getSession()).data.session; setU(s);
+    if (/[?&]code=/.test(location.search)) history.replaceState(null, "", location.pathname + (localStorage.getItem("topp_hash") || ""));
+    var after = ""; try { after = localStorage.getItem("topp_after") || ""; localStorage.removeItem("topp_after"); } catch (e) {}
+    if (T.user) { T.sb.from("profiles").update({ last_login: new Date().toISOString() }).eq("id", T.user.id).then(function () {}); T.track("signin_ok"); }
+    cb && cb(T.user, "INIT", after);
+    T.sb.auth.onAuthStateChange(function (ev, ss) { if (ev === "SIGNED_OUT") { setU(null); cb && cb(null, ev); } else setU(ss); });
+  };
+  /* ---- clients ---- */
+  T.saveDraft = function (step, S) {
+    if (!T.user) return;
+    return T.sb.from("drafts").upsert({ user_id: T.user.id, last_step: Math.min(7, Math.max(1, step + 1)),
+      answers: { S: S, cs: step }, status: "open", updated_at: new Date().toISOString() }, { onConflict: "user_id" }).then(function (r) { if (!r.error) T.track("draft_saved", step + 1); return r; });
+  };
+  T.loadDraft = async function () {
+    var r = await T.sb.from("drafts").select("answers,status").eq("user_id", T.user.id).maybeSingle();
+    return r.data && r.data.status === "open" ? r.data.answers : null;
+  };
+  T.updateProfile = function (p) { return T.sb.from("profiles").update(p).eq("id", T.user.id); };
+  T.submitLead = async function (row) {
+    row.user_id = T.user.id;
+    var r = await T.sb.from("leads").insert(row).select("id,ref").single();
+    if (r.error) throw r.error;
+    T.track("submit"); return r.data;
+  };
+  /* real file check: type by extension AND by first bytes, size, count */
+  T.checkFile = function (f, n) {
+    var ext = (f.name.split(".").pop() || "").toLowerCase();
+    if (C.ALLOWED.indexOf(ext) < 0) return f.name + ": only PDF, DOCX, PPTX, PNG, JPG or WEBP.";
+    if (f.size > C.MAX_FILE_MB * 1048576) return f.name + " is over " + C.MAX_FILE_MB + " MB.";
+    if (n >= C.MAX_FILES) return "You can attach up to " + C.MAX_FILES + " files.";
+    return "";
+  };
+  T.magicOk = async function (f) {
+    var b = new Uint8Array(await f.slice(0, 12).arrayBuffer()), h = Array.prototype.map.call(b, function (x) { return String.fromCharCode(x); }).join(""),
+      ext = (f.name.split(".").pop() || "").toLowerCase();
+    if (ext === "pdf") return h.indexOf("%PDF") === 0;
+    if (ext === "docx" || ext === "pptx") return h.indexOf("PK") === 0;
+    if (ext === "png") return b[0] === 0x89 && h.indexOf("PNG") === 1;
+    if (ext === "jpg" || ext === "jpeg") return b[0] === 0xFF && b[1] === 0xD8;
+    if (ext === "webp") return h.indexOf("RIFF") === 0 && h.indexOf("WEBP") === 8;
+    return false;
+  };
+  T.upload = async function (leadId, ref, f, i) {
+    var e = T.checkFile(f, 0); if (e) throw new Error(e);
+    if (!(await T.magicOk(f))) throw new Error(f.name + " is not a real " + f.name.split(".").pop() + " file.");
+    var path = T.user.id + "/" + ref + "/" + i + "-" + f.name.replace(/[^A-Za-z0-9._-]/g, "_").slice(-80);
+    var u = await T.sb.storage.from("uploads").upload(path, f, { contentType: f.type || "application/octet-stream", upsert: false });
+    if (u.error && !/exists|duplicate/i.test(u.error.message)) throw u.error;
+    var d = await T.sb.from("documents").insert({ lead_id: leadId, user_id: T.user.id, bucket: "uploads", path: path,
+      file_name: f.name, size: f.size, mime: f.type || null, direction: "from_client", kind: "brief" });
+    if (d.error && d.error.code !== "23505") throw d.error;
+    return path;
+  };
+  T.myLeads = async function () {
+    var r = await T.sb.from("leads").select("*,stage_history(to_stage,note,ts),payments(part,amount,status),documents(id,file_name,kind,released,direction,bucket,path),messages(sender,body,created_at)")
+      .eq("user_id", T.user.id).eq("archived", false).order("created_at", { ascending: false }).limit(5);
+    if (r.error) throw r.error; return r.data || [];
+  };
+  T.acceptQuote = function (id) { return T.sb.rpc("client_accept_quote", { p_lead: id }); };
+  T.sendMessage = function (leadId, body) { return T.sb.from("messages").insert({ lead_id: leadId, sender: "client", body: String(body).slice(0, 2000) }); };
+  T.signedUrl = async function (bucket, path, secs) {
+    var r = await T.sb.storage.from(bucket).createSignedUrl(path, secs || 120); return r.data && r.data.signedUrl;
+  };
+  T.loadSettings = async function () {
+    var r = await T.sb.from("settings").select("key,value"); (r.data || []).forEach(function (x) { T.S[x.key] = x.value; }); return T.S;
+  };
+  /* ---- admin ---- */
+  T.isAdmin = async function () { var r = await T.sb.rpc("is_admin"); return r.data === true; };
+  T.adminRole = async function () { var r = await T.sb.rpc("admin_role_of"); return r.data || null; };
+  /* ---- events (batched; sent only when TRACK_URL is set) ---- */
+  var Q = [], tm = 0, vid = "";
+  try { vid = localStorage.getItem("topp_vid") || ""; if (!vid) { vid = (crypto.randomUUID ? crypto.randomUUID() : "00000000-0000-4000-8000-" + Date.now().toString(16).padStart(12, "0")); localStorage.setItem("topp_vid", vid); } } catch (e) {}
+  T.track = function (type, step, meta) {
+    if (!C.TRACK_URL) return;
+    Q.push({ visitor_id: vid, user_id: T.user ? T.user.id : null, type: type, step: step || null, meta: meta || {} });
+    clearTimeout(tm); tm = setTimeout(T.flush, 4000);
+  };
+  T.flush = function () {
+    if (!Q.length || !C.TRACK_URL) return;
+    var b = JSON.stringify({ events: Q.splice(0, 20) });
+    try { fetch(C.TRACK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: b, keepalive: true }).catch(function () {}); } catch (e) {}
+  };
+  addEventListener("pagehide", T.flush);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var T=window.TOPP,$=function(q){return document.querySelector(q)},STL=['Received','Under review','Review ready','Accepted','Deposit verified','In progress','Demo ready','Paid in full','Delivered'],
+STK=['received','under_review','review_ready','accepted','deposit_verified','in_progress','demo_ready','paid_in_full','delivered'],
+NEXT={received:'under_review',under_review:'review_ready',deposit_verified:'in_progress',in_progress:'demo_ready',paid_in_full:'delivered'},
+WAIT={review_ready:'Waiting for the client to accept the quote.',accepted:'Waiting for the deposit. Verify it in Money when it arrives.',demo_ready:'Waiting for the final payment.',delivered:'Delivered. 30-day support period.'},
+ME=null,ROLE=null,D={leads:[],drafts:[],prof:{}},V={tab:'home',st:'all',q:'',sh:null},idle;
+var esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})},
+N=function(n){return '\u20A6'+Math.round(n||0).toLocaleString('en-NG')},
+I=function(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>'},
+ago=function(t){var m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'},
+canW=function(){return ROLE=='owner'||ROLE=='reviewer'},isO=function(){return ROLE=='owner'},
+wa=function(n,t){var d=String(n||'').replace(/\D/g,'');if(d[0]=='0')d='234'+d.slice(1);else if(d.length==10)d='234'+d;return d?'https://wa.me/'+d+'?text='+encodeURIComponent(t):''},
+toast=function(m){$('#ttx').textContent=m;$('#tu').hidden=true;$('#tt').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){$('#tt').classList.remove('on')},3200)},
+who=function(l){var p=D.prof[l.user_id]||{},d=l.data||{};return{name:d.name||p.full_name||'Client',email:p.email||'',ph:d.whatsapp||p.whatsapp||''}},
+find=function(id){return D.leads.filter(function(l){return l.id==id})[0]},
+base=function(){return(T.C.SITE_URL||location.origin+'/')};
+function bump(){clearTimeout(idle);if(ME)idle=setTimeout(function(){out('Signed out after 15 minutes without activity.')},9e5)}
+function auth(msg){
+  $('#au').classList.add('on');$('#app').innerHTML='';
+  $('#auc').innerHTML='<img src="topp-icon.png" alt=""><h1>TOPP <span class="g">Admin</span></h1><p class="m">Sign in with the Google account that is on the admin list.</p><div style="margin-top:18px"><button class="bt w" id="gsi">Continue with Google</button></div><p class="er">'+esc(msg||'')+'</p>'+(T.inApp()?'<p class="sm">Open this page in Chrome or Safari. Google blocks sign-in inside other apps.</p>':'')+'<p class="sm">Access is checked by the database on every request.</p>';
+  $('#gsi').onclick=function(){if(!T.ready){auth('Backend is not connected yet. Fill js/config.js.');return}T.signIn('').catch(function(){auth('Could not open Google. Try again.')})};
+}
+async function out(m){ME=null;ROLE=null;await T.signOut();auth(m)}
+async function boot(){
+  if(!T.ready){auth('Backend is not connected yet. Fill js/config.js.');return}
+  T.init(async function(u,ev){
+    if(!u){auth();return}
+    var ok=false;try{ok=await T.isAdmin()}catch(e){}
+    if(!ok){await T.signOut();auth('Access denied. '+u.email+' is not on the admin list.');return}
+    ROLE=await T.adminRole();ME=u;try{await T.loadSettings()}catch(e){}$('#au').classList.remove('on');await reload();bump();
+  });
+}
+async function reload(){
+  try{
+    var sb=T.sb,r=await Promise.all([
+      sb.from('leads').select('*,payments(id,part,amount,status,verified_at),documents(id,file_name,kind,released,direction,bucket,path,size),stage_history(to_stage,by_email,note,ts),messages(id,sender,body,created_at)').order('created_at',{ascending:false}).limit(300),
+      sb.from('drafts').select('*').in('status',['open','abandoned']).order('updated_at',{ascending:false}).limit(100),
+      sb.from('profiles').select('id,email,full_name,whatsapp')]);
+    if(r[0].error)throw r[0].error;
+    D.leads=r[0].data||[];D.drafts=r[1].data||[];D.prof={};(r[2].data||[]).forEach(function(p){D.prof[p.id]=p});
+  }catch(e){toast('Could not load data. '+(e.message||''))}
+  render();if(V.sh&&V.sh.id){sheet()}
+}
+function pays(){var a=[];D.leads.forEach(function(l){(l.payments||[]).forEach(function(p){a.push({l:l,p:p})})});return a}
+function need(){var a=[];D.leads.forEach(function(l){if(l.archived)return;var s=l.stage,t=null;
+  if(s=='received')t='New request. Review it.';else if(s=='under_review')t=l.price?'Quote set. Mark Review ready.':'Set the quote.';
+  else if(s=='accepted'&&isO()&&(l.payments||[]).some(function(p){return p.part==1&&p.status=='pending'}))t='Client accepted. Verify the deposit when paid.';
+  else if(s=='deposit_verified')t='Deposit verified. Start work.';else if(s=='paid_in_full')t='Paid in full. Deliver the files.';
+  var m=(l.messages||[]).slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)})[0];if(m&&m.sender=='client'&&!t)t='Client message: '+m.body.slice(0,50);
+  if(t)a.push({l:l,t:t})});return a}
+function tabs(){var t=[['home','hm','Home'],['projects','fd','Projects'],['drafts','cl','Unfinished']];if(isO())t.push(['pay','wl','Money']);t.push(['me','pr','Me']);return t}
+function render(){
+  if(!ME)return;var nd=need().length;
+  $('#app').innerHTML='<header><img src="topp-icon.png" alt=""><b class="h">TOPP <span class="g">Admin</span></b><span class="gr"></span><span class="tg">'+esc(ROLE)+'</span><button class="ib" data-a="rl" aria-label="Refresh">&#8635;</button></header><main>'+
+   ({home:vHome,projects:vProj,drafts:vDrafts,pay:vPay,me:vMe})[V.tab]()+'</main><nav>'+tabs().map(function(x){return'<button data-a="tab" data-n="'+x[0]+'" class="'+(V.tab==x[0]?'on':'')+'">'+I(x[1])+x[2]+(x[0]=='home'&&nd?'<span class="bd">'+nd+'</span>':'')+'</button>'}).join('')+'</nav>';meLoad();
+}
+function row(l,extra){var w=who(l),s=STK.indexOf(l.stage);return'<button class="row" data-a="open" data-i="'+l.id+'"><div class="in"><b>'+esc(w.name)+' \u00b7 '+esc(l.ref)+'</b><span>'+esc(l.topic||l.kind||'')+'</span>'+(extra?'<span style="display:block;color:var(--go)">'+esc(extra)+'</span>':'')+'</div><span class="tg'+(s>=7?' ok':s==0?' go':'')+'">'+STL[s]+'</span></button>'}
+function vHome(){
+  var L=D.leads.filter(function(l){return!l.archived}),P=pays(),rec=P.filter(function(x){return x.p.status=='verified'}).reduce(function(a,x){return a+x.p.amount},0),
+   n=need(),ab=D.drafts.filter(function(d){return d.status=='abandoned'}).length,done=L.filter(function(l){return l.stage=='delivered'}).length;
+  return'<div class="cd a"><div class="sm">Total requests</div><div class="big">'+L.length+'</div><div class="st"><div><b>'+L.filter(function(l){return l.stage=='received'}).length+'</b><span>new</span></div><div><b>'+L.filter(function(l){return STK.indexOf(l.stage)>=4&&l.stage!='delivered'}).length+'</b><span>in work</span></div><div><b>'+done+'</b><span>delivered</span></div></div></div>'+
+   (isO()?'<div class="cd"><div class="sm">Money received</div><div class="big">'+N(rec)+'</div></div>':'')+
+   '<div class="cd"><h3>Needs your action ('+n.length+')</h3>'+(n.length?n.slice(0,12).map(function(x){return row(x.l,x.t)}).join(''):'<p class="m">Nothing waiting.</p>')+'</div>'+
+   '<div class="cd"><h3>Unfinished requests</h3><p class="m">'+ab+' abandoned draft'+(ab==1?'':'s')+'. Open Unfinished to follow up.</p></div>'}
+function vProj(){
+  var q=V.q.toLowerCase(),L=D.leads.filter(function(l){var w=who(l);return(V.st=='all'?!l.archived:V.st=='arch'?l.archived:l.stage==V.st&&!l.archived)&&(!q||(w.name+l.ref+(l.topic||'')+w.ph+w.email).toLowerCase().indexOf(q)>-1)});
+  return'<div class="top"><h2>Projects</h2></div><input id="pq" type="search" placeholder="Name, reference, email or topic" value="'+esc(V.q)+'" style="margin-bottom:10px"><div class="chips">'+[['all','All']].concat(STK.map(function(k,i){return[k,STL[i]]})).concat([['arch','Archived']]).map(function(c){return'<button class="chip'+(V.st==c[0]?' on':'')+'" data-a="st" data-n="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div><div class="cd">'+(L.length?L.map(function(l){return row(l)}).join(''):'<div class="em">No projects here.</div>')+'</div>'}
+function vDrafts(){
+  return'<div class="top"><h2>Unfinished</h2></div><p class="m" style="margin-bottom:12px">People who signed in and started the form but did not send it.</p><div class="cd">'+(D.drafts.length?D.drafts.map(function(d){var p=D.prof[d.user_id]||{},a=(d.answers||{}).S||{},nm=p.full_name||p.email||'Someone',
+   w=wa(p.whatsapp||a.wa,'Hello '+nm.split(' ')[0]+', you started a project request on UMYUK Project Support Hub and stopped at step '+d.last_step+'. Want help finishing it? Your progress is saved: '+base()),
+   m=p.email?'mailto:'+encodeURIComponent(p.email)+'?subject='+encodeURIComponent('Your project request')+'&body='+encodeURIComponent('Hello, you stopped at step '+d.last_step+'. Your progress is saved: '+base()):'';
+   return'<div class="row"><div class="in"><b>'+esc(nm)+'</b><span>Step '+d.last_step+' of 7 \u00b7 '+esc(a.topic||'no topic yet')+' \u00b7 '+ago(d.updated_at)+'</span></div><span class="tg'+(d.status=='abandoned'?' rd':'')+'">'+esc(d.status)+'</span>'+(w?'<a class="bt s o" target="_blank" rel="noopener" href="'+w+'">WhatsApp</a>':'')+(m?'<a class="bt s o" href="'+m+'">Email</a>':'')+'</div>'}).join(''):'<div class="em">No unfinished drafts.</div>')+'</div>'}
+function vPay(){
+  if(!isO())return'<div class="em">Owner only.</div>';
+  var P=pays().sort(function(a,b){return new Date(b.p.verified_at||b.l.created_at)-new Date(a.p.verified_at||a.l.created_at)}),m={};
+  P.forEach(function(x){if(x.p.status=='verified'){var k=(x.p.verified_at||'').slice(0,7);m[k]=(m[k]||0)+x.p.amount}});
+  return'<div class="top"><h2>Money</h2><button class="bt s o" data-a="csv">Export CSV</button></div><div class="cd">'+Object.keys(m).sort().reverse().slice(0,6).map(function(k){return'<div class="row"><div class="in"><b>'+k+'</b></div><b>'+N(m[k])+'</b></div>'}).join('')+(Object.keys(m).length?'':'<p class="m">No verified payments yet.</p>')+'</div><div class="cd">'+(P.length?P.map(function(x){return'<div class="row"><div class="in"><b>'+esc(x.l.ref)+' \u00b7 part '+x.p.part+'</b><span>'+N(x.p.amount)+' \u00b7 '+esc(who(x.l).name)+'</span></div>'+(x.p.status=='verified'?'<span class="tg ok">verified</span>':'<button class="bt s" data-a="vp" data-i="'+x.l.id+'" data-part="'+x.p.part+'">Verify</button>')+'</div>'}).join(''):'<div class="em">No payment rows yet.</div>')+'</div>'}
+function vMe(){
+  var S=T.S;
+  return'<div class="top"><h2>Me</h2></div><div class="cd"><h3>'+esc(ME.name)+'</h3><p class="m">'+esc(ME.email)+'</p><p class="sm">Role: '+esc(ROLE)+'. Turn on 2-step verification on this Gmail.</p><div class="acts"><button class="bt o" data-a="sw">Switch account</button><button class="bt o" data-a="out">Sign out</button></div></div>'+
+   (isO()?'<div class="cd"><h3>Payment details (shown to clients)</h3><label class="f" for="s1">Bank or transfer details</label><textarea id="s1">'+esc(S.payment_details||'')+'</textarea><label class="f" for="s2">Paystack payment page link (optional)</label><input id="s2" value="'+esc(S.paystack_link||'')+'"><div class="acts"><button class="bt" data-a="ss">Save</button></div></div><div class="cd"><h3>Admins</h3><div id="adl"><p class="m">Loading\u2026</p></div><label class="f" for="a1">Add a Gmail</label><input id="a1" type="email" placeholder="name@gmail.com"><label class="f" for="a2">Role</label><select id="a2"><option>reviewer</option><option>viewer</option><option>owner</option></select><div class="acts"><button class="bt" data-a="aa">Add admin</button></div></div><div class="cd"><h3>Audit log</h3><div id="aud"><p class="m">Loading\u2026</p></div></div>':'')+'<div class="cd"><h3>Backup</h3><p class="m">Export a CSV every week and keep it in Google Drive.</p><div class="acts"><button class="bt o" data-a="csv">Export leads CSV</button></div></div>';
+}
+async function meLoad(){
+  if(!isO()||V.tab!='me')return;
+  var a=await T.sb.from('admins').select('*').order('added_at'),u=await T.sb.from('audit_log').select('*').order('ts',{ascending:false}).limit(40);
+  if($('#adl'))$('#adl').innerHTML=(a.data||[]).map(function(x){return'<div class="row"><div class="in"><b>'+esc(x.email)+'</b><span>'+esc(x.role)+'</span></div>'+(x.email!=ME.email?'<button class="bt s r" data-a="ad" data-e="'+esc(x.email)+'">Remove</button>':'')+'</div>'}).join('');
+  if($('#aud'))$('#aud').innerHTML=(u.data||[]).map(function(x){return'<div class="row"><div class="in"><b>'+esc(x.action)+'</b><span>'+esc(x.admin_email||'')+' \u00b7 '+ago(x.ts)+'</span></div></div>'}).join('')||'<p class="m">Empty.</p>';
+}
+function sheet(){
+  var o=$('#ov'),s=V.sh;if(!s){o.classList.remove('on');o.innerHTML='';return}
+  var l=find(s.id);if(!l){V.sh=null;sheet();return}
+  var w=who(l),d=l.data||{},cur=STK.indexOf(l.stage),nx=NEXT[l.stage],hist=(l.stage_history||[]).slice().sort(function(a,b){return new Date(a.ts)-new Date(b.ts)}),
+   ms=(l.messages||[]).slice().sort(function(a,b){return new Date(a.created_at)-new Date(b.created_at)}),docs=l.documents||[],lk=base();
+  var h='<div class="hd"><div><h3>'+esc(w.name)+'</h3><p class="sm">'+esc(l.ref)+' \u00b7 '+STL[cur]+'</p></div><button class="ib" data-a="cl" aria-label="Close">\u00d7</button></div>'+
+   '<div class="tl">'+STK.map(function(k,i){return'<i class="'+(i<=cur?'on':'')+'"></i>'+(i<8?'<u class="'+(i<cur?'on':'')+'"></u>':'')}).join('')+'</div>'+
+   '<div class="cd"><h3>Brief</h3><dl class="kv"><dt>Kind</dt><dd>'+esc(l.kind||'')+'</dd><dt>Topic</dt><dd>'+esc(l.topic||'')+'</dd><dt>Needs</dt><dd>'+esc((l.services||[]).join(', '))+'</dd><dt>Timeline</dt><dd>'+esc(l.timeline||'')+'</dd><dt>Budget</dt><dd>'+esc(l.budget||'')+'</dd><dt>School</dt><dd>'+esc(l.school||'')+' '+esc(d.level||'')+'</dd>'+(d.chapters?'<dt>Chapters</dt><dd>'+esc(d.chapters)+'</dd>':'')+(d.variation?'<dt>Variation</dt><dd>'+esc(d.variation)+'</dd>':'')+(d.notes?'<dt>Notes</dt><dd>'+esc(d.notes)+'</dd>':'')+'<dt>Email</dt><dd>'+esc(w.email)+'</dd><dt>WhatsApp</dt><dd>'+esc(w.ph)+'</dd></dl></div>';
+  var q=wa(w.ph,l.price?'Hello '+w.name.split(' ')[0]+', your request '+l.ref+' has been reviewed. Your written quote is ready. Open your tracker: '+lk:'Hello '+w.name.split(' ')[0]+', about your request '+l.ref+'.');
+  h+='<div class="acts">'+(q?'<a class="bt o" target="_blank" rel="noopener" href="'+q+'">WhatsApp client</a>':'')+(isO()?'<button class="bt o" data-a="arc" data-i="'+l.id+'">'+(l.archived?'Unarchive':'Archive')+'</button>':'')+'</div>';
+  if(canW()&&(l.stage=='under_review'||l.stage=='review_ready'))h+='<div class="cd" style="margin-top:12px"><h3>Quote</h3><label class="f" for="pp">Price (NGN). Split 50/50.</label><input id="pp" type="number" min="1000" step="500" value="'+(l.price||'')+'"><label class="f" for="pn">Note to client (scope, what is not included)</label><textarea id="pn">'+esc(l.quote_note||'')+'</textarea><div class="acts"><button class="bt" data-a="qt" data-i="'+l.id+'">Save quote</button></div></div>';
+  else if(l.price)h+='<div class="cd" style="margin-top:12px"><h3>Quote '+N(l.price)+'</h3><p class="m">Deposit '+N(l.deposit_amount)+' \u00b7 Final '+N(l.final_amount)+'</p></div>';
+  h+='<div class="cd"><h3>Stage</h3>'+(nx&&canW()&&(nx=='under_review'||nx=='review_ready'||isO())?'<button class="bt w" data-a="mv" data-i="'+l.id+'" data-to="'+nx+'">Move to '+STL[STK.indexOf(nx)]+'</button>':'<p class="m">'+(WAIT[l.stage]||(nx&&!isO()?'Owner moves this stage.':'No move available.'))+'</p>')+'</div>';
+  if(isO()&&(l.payments||[]).length)h+='<div class="cd"><h3>Payments</h3>'+l.payments.map(function(p){return'<div class="row"><div class="in"><b>Part '+p.part+' \u00b7 '+N(p.amount)+'</b></div>'+(p.status=='verified'?'<span class="tg ok">verified</span>':'<button class="bt s" data-a="vp" data-i="'+l.id+'" data-part="'+p.part+'">Verify</button>')+'</div>'}).join('')+'</div>';
+  h+='<div class="cd"><h3>Files</h3>'+(docs.length?docs.map(function(x){return'<div class="row"><div class="in"><b>'+esc(x.file_name||'file')+'</b><span>'+(x.direction=='from_client'?'from client':x.kind+(x.released?' \u00b7 released':' \u00b7 locked'))+'</span></div><button class="bt s o" data-a="fo" data-b="'+x.bucket+'" data-p="'+esc(x.path)+'">Open</button>'+(isO()&&x.direction=='to_client'&&!x.released?'<button class="bt s" data-a="rel" data-d="'+x.id+'">Release</button>':'')+'</div>'}).join(''):'<p class="m">No files.</p>')+
+   (canW()?'<label class="f" for="uk">Upload a delivery (max 20 MB)</label><select id="uk"><option value="demo">demo</option><option value="final">final</option></select><input id="uf" type="file" style="margin-top:8px"><div class="acts"><button class="bt o" data-a="up" data-i="'+l.id+'">Upload</button></div>':'')+'</div>';
+  h+='<div class="cd"><h3>Messages</h3>'+(ms.length?ms.map(function(m){return'<div class="row"><div class="in"><b>'+(m.sender=='admin'?'TOPP':'Client')+'</b><span style="white-space:normal">'+esc(m.body)+'</span></div><span class="sm">'+ago(m.created_at)+'</span></div>'}).join(''):'<p class="m">No messages.</p>')+(canW()?'<textarea id="mr" placeholder="Write a reply"></textarea><div class="acts"><button class="bt o" data-a="rp" data-i="'+l.id+'">Send reply</button></div>':'')+'</div>';
+  h+='<div class="cd"><h3>History</h3>'+hist.map(function(x){return'<div class="row"><div class="in"><b>'+esc(x.to_stage)+'</b><span>'+esc(x.note||'')+' \u00b7 '+esc(x.by_email||'')+'</span></div><span class="sm">'+ago(x.ts)+'</span></div>'}).join('')+'</div>';
+  o.innerHTML='<div class="sh">'+h+'</div>';o.classList.add('on');
+}
+async function rpc(fn,args,ok){var r=await T.sb.rpc(fn,args);if(r.error){toast(r.error.message||'Rejected');return false}toast(ok);await reload();return true}
+function csv(name,rows){var t=rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+document.addEventListener('click',async function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;bump();var a=b.dataset.a,i=b.dataset.i;
+  try{
+  if(a=='tab'){V.tab=b.dataset.n;V.sh=null;render();sheet()}
+  else if(a=='st'){V.st=b.dataset.n;render()}
+  else if(a=='open'){V.sh={id:i};sheet()}
+  else if(a=='cl'){V.sh=null;sheet()}
+  else if(a=='rl'){await reload();toast('Refreshed')}
+  else if(a=='out')out();
+  else if(a=='sw'){await T.signOut();T.signIn('').catch(function(){})}
+  else if(a=='qt'){await rpc('admin_set_quote',{p_lead:i,p_price:parseInt($('#pp').value,10),p_note:$('#pn').value},'Quote saved')}
+  else if(a=='mv'){await rpc('admin_set_stage',{p_lead:i,p_to:b.dataset.to,p_note:null},'Stage updated')}
+  else if(a=='vp'){if(confirm('Confirm you received this payment?'))await rpc('admin_verify_payment',{p_lead:i,p_part:+b.dataset.part},'Payment verified')}
+  else if(a=='rel'){await rpc('admin_release_document',{p_doc:b.dataset.d},'Released')}
+  else if(a=='arc'){var l=find(i);await rpc('admin_archive_lead',{p_lead:i,p_on:!l.archived},'Done')}
+  else if(a=='rp'){var v=$('#mr').value.trim();if(!v)return;var r=await T.sb.from('messages').insert({lead_id:i,sender:'admin',body:v.slice(0,2000)});if(r.error)toast(r.error.message);else{toast('Sent');await reload()}}
+  else if(a=='fo'){var u=await T.signedUrl(b.dataset.b,b.dataset.p,120);if(u)window.open(u,'_blank','noopener');else toast('Could not open file')}
+  else if(a=='up'){var f=$('#uf').files[0];if(!f){toast('Choose a file');return}if(f.size>20971520){toast('Over 20 MB. Share a link instead.');return}var l2=find(i),p=l2.user_id+'/'+l2.ref+'/'+Date.now()+'-'+f.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-80);
+    var up=await T.sb.storage.from('deliveries').upload(p,f,{contentType:f.type||'application/octet-stream'});if(up.error){toast(up.error.message);return}
+    var dr=await T.sb.from('documents').insert({lead_id:i,user_id:l2.user_id,bucket:'deliveries',path:p,file_name:f.name,size:f.size,mime:f.type||null,direction:'to_client',kind:$('#uk').value,released:false});
+    if(dr.error)toast(dr.error.message);else{toast('Uploaded. Release it when ready.');await reload()}}
+  else if(a=='ss'){var rows=[{key:'payment_details',value:$('#s1').value.slice(0,1000),is_public:true},{key:'paystack_link',value:$('#s2').value.trim().slice(0,300),is_public:true}],r2=await T.sb.from('settings').upsert(rows,{onConflict:'key'});if(r2.error)toast(r2.error.message);else{await T.loadSettings();toast('Saved')}}
+  else if(a=='aa'){var em=$('#a1').value.trim().toLowerCase();if(em.indexOf('@')<1)return;var r3=await T.sb.from('admins').insert({email:em,role:$('#a2').value});if(r3.error)toast(r3.error.message);else{toast('Added');$('#a1').value='';meLoad()}}
+  else if(a=='ad'){if(confirm('Remove '+b.dataset.e+'?')){var r4=await T.sb.from('admins').delete().eq('email',b.dataset.e);if(r4.error)toast(r4.error.message);else{toast('Removed');meLoad()}}}
+  else if(a=='csv'){csv('toppsystems-leads-'+new Date().toISOString().slice(0,10)+'.csv',[['ref','stage','name','email','whatsapp','kind','topic','timeline','budget','price','created']].concat(D.leads.map(function(l){var w=who(l);return[l.ref,l.stage,w.name,w.email,w.ph,l.kind,l.topic,l.timeline,l.budget,l.price,l.created_at]})));
+    if(isO()&&V.tab=='pay')csv('toppsystems-payments-'+new Date().toISOString().slice(0,10)+'.csv',[['ref','part','amount','status','verified_at']].concat(pays().map(function(x){return[x.l.ref,x.p.part,x.p.amount,x.p.status,x.p.verified_at]})))}
+  }catch(err){toast('Something went wrong. '+(err.message||''))}
+});
+document.addEventListener('input',function(e){if(e.target.id=='pq'){V.q=e.target.value;var c=e.target.selectionStart;render();var p=$('#pq');if(p){p.focus();p.setSelectionRange(c,c)}}});
+document.addEventListener('click',function(e){if(e.target.id=='ov'){V.sh=null;sheet()}});
+auth();boot();
+})();
+</script></body></html>
