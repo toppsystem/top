@@ -1,4 +1,4 @@
-import { cors, json, sb, userFrom, settleLead } from '../_lib/pay.js';
+import { cors, json, sb, userFrom, settleLead, payLink } from '../_lib/pay.js';
 
 export const onRequestOptions = ({ request, env }) => new Response(null, { status: 204, headers: cors(env, request) });
 
@@ -27,18 +27,9 @@ export async function onRequestPost({ request, env }) {
   const pr = await sb(env, '/rest/v1/profiles?id=eq.' + lead.user_id + '&select=email');
   const email = pr.data && pr.data[0] && pr.data[0].email;
   if (!email) return json({ error: 'Client email not found.' }, 409, h);
-  const ref = lead.ref + '-P' + part + '-' + crypto.randomUUID().replace(/-/g, '').slice(0, 10);
-  const ins = await sb(env, '/rest/v1/payment_attempts', { method: 'POST', headers: { Prefer: 'return=minimal' },
-    body: JSON.stringify({ reference: ref, lead_id: lead.id, user_id: lead.user_id, part, amount: p.amount }) });
-  if (!ins.ok) return json({ error: 'Could not create the link: ' + String((ins.data && (ins.data.message || ins.data.hint)) || ins.status).slice(0, 160) }, 500, h);
-  const init = await fetch('https://api.paystack.co/transaction/initialize', { method: 'POST',
-    headers: { Authorization: 'Bearer ' + env.PAYSTACK_SECRET, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, amount: p.amount * 100, currency: 'NGN', reference: ref,
-      callback_url: (env.SITE_URL || '').replace(/\/$/, '') + '/?pay=' + part,
-      metadata: { lead_id: lead.id, part, ref: lead.ref, by: 'admin_link' } }) });
-  const j = await init.json().catch(() => null);
-  if (!init.ok || !j || !j.data || !j.data.authorization_url) return json({ error: 'Paystack is not available.' }, 502, h);
+  const r = await payLink(env, lead, part, p.amount, email, lead.user_id, 'admin_link');
+  if (r.error) return json({ error: r.error }, r.code || 500, h);
   await sb(env, '/rest/v1/audit_log', { method: 'POST', headers: { Prefer: 'return=minimal' },
     body: JSON.stringify({ admin_email: u.email, action: 'send_pay_link', target: lead.id, meta: { part } }) });
-  return json({ url: j.data.authorization_url, reference: ref }, 200, h);
+  return json({ url: r.url, reference: r.reference }, 200, h);
 }
