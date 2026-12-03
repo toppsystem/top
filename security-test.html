@@ -45,7 +45,8 @@ function writeDenied(name,res){ // insert/update/delete with .select(): error or
 async function api(path,opt,token){opt=opt||{};opt.headers=Object.assign({"Content-Type":"application/json"},opt.headers||{});if(token)opt.headers.Authorization="Bearer "+token;
   try{var r=await fetch(API+path,opt);var j=await r.json().catch(function(){return{}});return{status:r.status,j:j}}catch(e){return{status:0,j:{error:"network/CORS: "+e.message}}}}
 function expectStatus(name,res,codes){if(codes.indexOf(res.status)>=0)add("PASS",name,"HTTP "+res.status+" "+(res.j&&res.j.error||""));else add("FAIL",name,"HTTP "+res.status+" "+JSON.stringify(res.j).slice(0,120))}
-function victim(){try{return JSON.parse(localStorage.getItem("sec_victim")||"null")}catch(e){return null}}
+function victims(){try{return JSON.parse(localStorage.getItem("sec_victims")||"[]")}catch(e){return[]}}
+function victim(meId){var o=victims().filter(function(x){return x.user_id!==meId});return o.filter(function(x){return x.path})[0]||o[0]||null}
 
 /* ---------- A. signed out ---------- */
 async function testsAnon(){
@@ -58,7 +59,7 @@ async function testsAnon(){
   for(i=0;i<rp.length;i++)mustError("call function "+rp[i][0],await anon.rpc(rp[i][0],rp[i][1]));
   var w=[["leads",{user_id:FAKE,stage:"received"}],["payments",{lead_id:FAKE,part:1,amount:1}],["admins",{email:"evil@example.com",role:"owner"}],["messages",{lead_id:FAKE,sender:"admin",body:"x"}],["audit_log",{action:"x"}],["profiles",{id:FAKE,email:"x@x.com"}]];
   for(i=0;i<w.length;i++)writeDenied("write "+w[i][0],await anon.from(w[i][0]).insert(w[i][1]).select());
-  var v=victim(),vp=v&&v.path?v.path:FAKE+"/x/1-x.pdf";
+  var v=victim(null),vp=v&&v.path?v.path:FAKE+"/x/1-x.pdf";
   var l=await anon.storage.from("uploads").list("");readDenied("list files in uploads",{data:l.data,error:l.error});
   mustError("signed link for a client file",await anon.storage.from("uploads").createSignedUrl(vp,60));
   var dl=await anon.storage.from("uploads").download(vp);dl.error?add("PASS","download a client file","refused: "+em(dl.error)):add("FAIL","download a client file","DOWNLOADED!");
@@ -87,8 +88,8 @@ async function testsUser(u,role,token){
   var staff=["admins","audit_log","events","daily_stats","payment_attempts"];
   for(i=0;i<staff.length;i++)readDenied("read "+staff[i]+" (staff only)",await me.from(staff[i]).select("*").limit(3));
   var st=await me.from("settings").select("key,is_public");if(!st.error){var nb=(st.data||[]).filter(function(x){return x.is_public!==true});nb.length?add("FAIL","read settings",nb.length+" private setting(s) visible"):add("PASS","read settings","only public rows")}
-  var v=victim();
-  if(!v||v.user_id===u.id){add("SKIP","Attacks on another person's project","no victim saved yet: open this page once as the OWNER, then run again as this client")}
+  var v=victim(u.id);
+  if(!v){add("SKIP","Attacks on another person's project","no target from another account saved yet: run this page once as the OWNER first (and make sure a project from a different account exists)")}
   else{ grp("B2. Another person's project ("+(v.ref||"saved")+"): all must be refused");
     readDenied("open their lead by id",await me.from("leads").select("*").eq("id",v.lead_id));
     readDenied("read their payments",await me.from("payments").select("*").eq("lead_id",v.lead_id));
@@ -134,7 +135,7 @@ async function testsUser(u,role,token){
   expectStatus("POST /api/admin-pay-link",await api("/api/admin-pay-link",{method:"POST",body:JSON.stringify({lead_id:ids[0]||FAKE,part:1})},token),[403]);
   expectStatus("POST /api/admin-delete-user",await api("/api/admin-delete-user",{method:"POST",body:JSON.stringify({user_id:FAKE})},token),[403]);
   expectStatus("POST /api/notify",await api("/api/notify",{method:"POST",body:JSON.stringify({lead_id:ids[0]||FAKE,kind:"stage"})},token),[403]);
-  if(v&&v.user_id!==u.id)expectStatus("POST /api/pay for SOMEONE ELSE'S project",await api("/api/pay",{method:"POST",body:JSON.stringify({lead_id:v.lead_id,part:1})},token),[404,409]);
+  if(v)expectStatus("POST /api/pay for SOMEONE ELSE'S project",await api("/api/pay",{method:"POST",body:JSON.stringify({lead_id:v.lead_id,part:1})},token),[404,409]);
 }
 
 async function testsStaff(u,role,token){
@@ -143,10 +144,13 @@ async function testsStaff(u,role,token){
   if(ls.error){add("FAIL","staff can read projects","error: "+em(ls.error));return}
   add("PASS","staff can read projects",(ls.data||[]).length+" project(s)");
   var other=(ls.data||[]).filter(function(x){return x.user_id!==u.id})[0]||(ls.data||[])[0];
-  if(other){var dd=await me.from("documents").select("path,bucket,direction").eq("lead_id",other.id).eq("bucket","uploads").limit(1);
-    var vic={lead_id:other.id,ref:other.ref,user_id:other.user_id,path:dd.data&&dd.data[0]?dd.data[0].path:null};localStorage.setItem("sec_victim",JSON.stringify(vic));
-    add("INFO","Saved a test target for the client tests",other.ref+(vic.path?" with a file":" (no file)")+". Now sign in as a normal client in the main site and open this page again.")}
-  else add("INFO","No project to use as a target","create a project with a different account first");
+  var dq=await me.from("documents").select("lead_id,path").eq("bucket","uploads").limit(300);var pathOf={};(dq.data||[]).forEach(function(d){if(!pathOf[d.lead_id])pathOf[d.lead_id]=d.path});
+  var list=(ls.data||[]).slice(0,25).map(function(x){return{lead_id:x.id,ref:x.ref,user_id:x.user_id,path:pathOf[x.id]||null}});
+  localStorage.setItem("sec_victims",JSON.stringify(list));
+  var owners={};list.forEach(function(x){owners[x.user_id]=1});var nOwn=Object.keys(owners).length,nFile=list.filter(function(x){return x.path}).length;
+  add("INFO","Saved "+list.length+" test target(s)",nOwn+" account(s) own them, "+nFile+" have a file. The client run picks one that is NOT its own.");
+  if(nOwn<2)add("INFO","Only ONE account owns every project","The client test needs a project from a DIFFERENT account. Submit a project from a second Gmail (for example this owner account as a client), then run this page as the owner again.");
+  if(!nFile)add("INFO","No project has an uploaded file","Cross-account FILE tests will be skipped. Submit one project with a PDF so they can run.");
   var tgt=other?other.id:FAKE;
   if(role==="owner"){
     var pr=await me.from("payments").select("id").limit(1);pr.error?add("FAIL","owner can read payments",em(pr.error)):add("PASS","owner can read payments","ok");
