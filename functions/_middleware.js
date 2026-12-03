@@ -22,7 +22,7 @@ export async function onRequest(context) {
     ? {
         "Access-Control-Allow-Origin": origin,
         "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Authorization, Content-Type",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Paystack-Signature",
         "Access-Control-Max-Age": "86400",
         "Vary": "Origin",
       }
