@@ -77,7 +77,7 @@ async function testsAnon(){
 
 /* ---------- B. signed in ---------- */
 async function testsUser(u,role,token){
-  var mine=await me.from("leads").select("id,ref,user_id,stage").eq("user_id",u.id);var ml=mine.data||[],ids=ml.map(function(x){return x.id});
+  var mine=await me.from("leads").select("id,ref,user_id,stage,price").eq("user_id",u.id);var ml=mine.data||[],ids=ml.map(function(x){return x.id});
   grp("B. Signed in as a normal client (tests 8 and 10): you may see only your own data");
   var chk=[["leads","user_id"],["drafts","user_id"],["documents","user_id"],["push_subscriptions","user_id"],["profiles","id"]];
   for(var i=0;i<chk.length;i++){var r=await me.from(chk[i][0]).select("*").limit(200);if(r.error){add("PASS","read "+chk[i][0],"refused: "+em(r.error));continue}
@@ -122,7 +122,8 @@ async function testsUser(u,role,token){
     writeDenied("change my own price by hand",await me.from("leads").update({price:1,deposit_amount:1}).eq("id",L.id).select());
     writeDenied("post as 'admin' on my project",await me.from("messages").insert({lead_id:L.id,sender:"admin",body:"security test"}).select());
     writeDenied("add a delivery file record to my project",await me.from("documents").insert({lead_id:L.id,user_id:u.id,bucket:"deliveries",path:u.id+"/sec-"+Date.now(),direction:"to_client",kind:"final",released:true}).select());
-    var again=await me.from("leads").select("stage,price").eq("id",L.id).single();(again.data&&again.data.stage===L.stage&&again.data.price==null)||(again.data&&again.data.price==null&&again.data.stage===L.stage)?add("PASS","my project is unchanged after the attacks","stage "+L.stage):add("FAIL","my project CHANGED","now "+JSON.stringify(again.data))}
+    var again=await me.from("leads").select("stage,price").eq("id",L.id).single();var ag=again.data||{};
+    (ag.stage===L.stage&&(ag.price==null?null:ag.price)===(L.price==null?null:L.price))?add("PASS","my project is unchanged after the attacks","still "+L.stage+(L.price!=null?", price "+L.price:"")):add("FAIL","my project CHANGED","was "+L.stage+"/"+L.price+", now "+JSON.stringify(ag))}
   else add("SKIP","attacks on my own project","this account has no project yet: submit one first");
   grp("B4. Files: type, size and folder rules (test 6)");
   var up=function(path,blob,bucket,opt){return me.storage.from(bucket||"uploads").upload(path,blob,Object.assign({upsert:false},opt||{}))};
